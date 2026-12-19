@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCPH 102 — مدرّب الفاينل</title>
+<meta name="claude:search" content="An Arabic study site for a university physics final (SCPH 102). It has a formula sheet per chapter, a bank of past leaked exam questions, a practice question bank with instant explanations, randomized-number question generators, a timed 40-question exam simulator with chapter breakdown, flashcards and a mistakes list. Dark exam-prep style quiz app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+  --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --line:#2a2f3a;
+  --text:#e9ecf1; --muted:#9aa3b2; --accent:#f5b83d; --accent2:#4fb3ff;
+  --ok:#3ecf8e; --bad:#ff6b6b; --r:14px;
+}
+*{box-sizing:border-box;min-width:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.7}
+button{font-family:inherit;cursor:pointer}
+.ltr{direction:ltr;text-align:left;unicode-bidi:isolate}
+.mono{font-family:"JetBrains Mono",monospace}
+header{position:sticky;top:0;z-index:20;background:rgba(15,17,21,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px}
+.logo b{background:var(--accent);color:#111;border-radius:8px;padding:2px 8px;font-size:14px}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+nav button{background:none;border:1px solid transparent;color:var(--muted);padding:7px 12px;border-radius:10px;font-size:14px}
+nav button.on{color:var(--text);background:var(--panel2);border-color:var(--line)}
+main{max-width:1100px;margin:auto;padding:22px 16px 80px}
+.view{display:none}.view.on{display:block}
+h1{font-size:28px;margin:4px 0 6px}h2{font-size:21px;margin:0 0 12px}h3{font-size:17px;margin:14px 0 8px}
+.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card.click{cursor:pointer;transition:.15s}.card.click:hover{border-color:var(--accent);transform:translateY(-2px)}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.tag.hot{color:#111;background:var(--accent);border-color:var(--accent)}
+.big{font-size:30px;font-weight:700}
+.btn{background:var(--accent);color:#141414;border:0;border-radius:11px;padding:10px 18px;font-weight:600;font-size:15px}
+.btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn.sm{padding:6px 12px;font-size:13px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:7px 13px;border-radius:99px;font-size:14px}
+.chip.on{background:var(--accent);color:#111;border-color:var(--accent);font-weight:600}
+/* question */
+.q{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.qtext{font-size:17px;direction:ltr;text-align:left;white-space:pre-line;margin-bottom:14px}
+.opts{display:grid;gap:9px}
+.opt{direction:ltr;text-align:left;background:var(--panel2);border:1.5px solid var(--line);border-radius:11px;padding:11px 14px;color:var(--text);font-size:16px;display:flex;gap:10px;align-items:center}
+.opt:hover{border-color:#4a5262}
+.opt .L{font-family:"JetBrains Mono";color:var(--muted);min-width:22px}
+.opt.sel{border-color:var(--accent2);background:#1b2a3a}
+.opt.ok{border-color:var(--ok);background:#14302a}
+.opt.bad{border-color:var(--bad);background:#3a1a1e}
+.exp{margin-top:14px;padding:14px;border-radius:11px;background:#12161d;border:1px dashed var(--line);display:none}
+.exp.on{display:block}
+.exp .f{unicode-bidi:plaintext;text-align:start;font-family:"JetBrains Mono";color:var(--accent);white-space:pre-line;font-size:14px;margin-top:6px}
+.prog{height:6px;background:var(--panel2);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);transition:.3s}
+/* exam */
+.examlay{display:grid;grid-template-columns:1fr 250px;gap:16px}
+@media(max-width:820px){.examlay{grid-template-columns:1fr}}
+.navgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.navgrid button{aspect-ratio:1;border-radius:7px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:12px;font-family:"JetBrains Mono"}
+.navgrid button.ans{background:#24354a;color:var(--text)}
+.navgrid button.cur{outline:2px solid var(--accent)}
+.navgrid button.flag{background:#4a3a14;color:var(--accent)}
+.navgrid button.ok{background:#14302a;color:var(--ok)}.navgrid button.bad{background:#3a1a1e;color:var(--bad)}
+.timer{font-family:"JetBrains Mono";font-size:26px;text-align:center}
+.timer.low{color:var(--bad)}
+/* formulas */
+.fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.fbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.fbox h4{margin:0 0 6px;font-size:15px;color:var(--accent)}
+.fbox .eq{unicode-bidi:plaintext;text-align:start;font-family:"JetBrains Mono";font-size:14.5px;background:#12161d;border-radius:8px;padding:8px 10px;margin:6px 0;white-space:pre-line}
+.fbox p{margin:4px 0;color:var(--muted);font-size:14px}
+.trap{border-inline-start:3px solid var(--bad)}
+/* flash */
+.flash{min-height:230px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:19px;cursor:pointer;perspective:800px;white-space:pre-line}
+.flash .back{color:var(--accent);direction:ltr;font-family:"JetBrains Mono";font-size:17px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:right}
+.bars .b{display:grid;grid-template-columns:90px 1fr 60px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.muted{color:var(--muted)}
+.ok-t{color:var(--ok)}.bad-t{color:var(--bad)}
+select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-family:inherit}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="logo"><b>SCPH 102</b> مدرّب الفاينل</div>
+  <nav id="nav">
+    <button data-v="home" class="on">الرئيسية</button>
+    <button data-v="sum">القوانين والملخص</button>
+    <button data-v="practice">بنك الأسئلة</button>
+    <button data-v="exam">محاكي الاختبار</button>
+    <button data-v="flash">بطاقات</button>
+    <button data-v="mist">أخطائي</button>
+  </nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section class="view on" id="v-home">
+  <h1>جاهز للفاينل؟ 💪</h1>
+  <p class="sub">مبني من ملفات الشباترات 1–10 وملزمة الفاينل وملف التسريبات (232 سؤال، كلها محلولة). الأسئلة بالإنجليزي مثل الاختبار، والشرح بالعربي.</p>
+  <div class="card click" data-go="practice" id="leakCard" style="border-color:var(--accent);margin-bottom:14px"><b>🔥 التسريبات جاهزة</b> <span class="muted">— في بنك الأسئلة اختر "التسريبات فقط"، أو في المحاكي اختر "تسريبات فقط". التسريبات تغطي كل الشباترات 1–10.</span></div>
+  <div class="grid g4" id="homeStats"></div>
+  <h3>خطة مقترحة لليلة الاختبار</h3>
+  <div class="grid g4">
+    <div class="card click" data-go="sum"><span class="tag hot">1</span><h3>راجع القوانين</h3><p class="muted">ورقة القوانين لكل شابتر + الأفخاخ الشائعة. 20 دقيقة.</p></div>
+    <div class="card click" data-go="practice"><span class="tag hot">2</span><h3>حل بنك الأسئلة</h3><p class="muted">ابدأ بأسئلة الملزمة لكل شابتر، والتصحيح فوري مع الحل.</p></div>
+    <div class="card click" data-go="exam"><span class="tag hot">3</span><h3>محاكي 40 سؤال</h3><p class="muted">بوقت وشبكة تنقّل، وفي النهاية درجتك وتحليل لكل شابتر.</p></div>
+    <div class="card click" data-go="mist"><span class="tag hot">4</span><h3>راجع أخطاءك</h3><p class="muted">كل سؤال غلطت فيه يُحفظ هنا عشان تعيده قبل النوم.</p></div>
+  </div>
+  <h3>وش يميّز الموقع</h3>
+  <div class="card" style="margin-bottom:14px">💬 عندك استفسار؟ تواصل معي على <span class="ltr mono">+966 50 195 7818</span> · <a href="https://wa.me/966501957818" target="_blank" rel="noopener" style="color:var(--accent)">واتساب</a></div>
+  <div class="card"><ul style="margin:0;padding-inline-start:20px">
+    <li>أسئلة الملزمة وأمثلة السلايدات بحلول خطوة بخطوة.</li>
+    <li><b>مولّد أسئلة بأرقام عشوائية</b>: نفس نمط أسئلة الدكتور لكن بأرقام جديدة كل مرة، فما تحفظ الجواب وتنتقل للفهم.</li>
+    <li>الخيارات الخاطئة مبنية على أخطاء شائعة (نسيت ½، نسيت تحول cm، sin بدل cos…).</li>
+    <li>تقدمك وأخطاؤك محفوظة في متصفحك.</li>
+  </ul></div>
+</section>
+
+<!-- SUMMARY -->
+<section class="view" id="v-sum">
+  <h2>القوانين والملخص</h2>
+  <div class="chips" id="sumChips"></div>
+  <div id="sumBody" style="margin-top:16px"></div>
+</section>
+
+<!-- PRACTICE -->
+<section class="view" id="v-practice">
+  <h2>بنك الأسئلة</h2>
+  <div class="card" id="pSetup">
+    <h3 style="margin-top:0">اختر الشابتر</h3>
+    <div class="chips" id="pChips"></div>
+    <div class="row" style="margin-top:8px"><button class="btn ghost sm" id="pAll">كل الشباتر</button><button class="btn ghost sm" id="pFin">7–10 فقط</button></div>
+    <h3>نوع الأسئلة</h3>
+    <div class="chips" id="pType">
+      <button class="chip on" data-t="mix">مزيج (الكل)</button>
+      <button class="chip" data-t="leak">🔥 التسريبات فقط</button>
+      <button class="chip" data-t="bank">الملزمة والسلايدات فقط</button>
+      <button class="chip" data-t="gen">أرقام عشوائية فقط</button>
+    </div>
+    <p class="muted" id="pCount"></p>
+    <button class="btn" id="pStart">ابدأ التدريب</button>
+  </div>
+  <div id="pRun" class="hide">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <span id="pInfo" class="muted"></span>
+      <div class="row"><span id="pScore" class="tag ltr"></span><button class="btn ghost sm" id="pBack">رجوع</button></div>
+    </div>
+    <div class="prog" style="margin-bottom:12px"><i id="pBar"></i></div>
+    <div id="pQ"></div>
+    <div class="row" style="margin-top:12px;justify-content:space-between">
+      <button class="btn ghost" id="pPrev">→ السابق</button>
+      <button class="btn" id="pNext">التالي ←</button>
+    </div>
+  </div>
+</section>
+
+<!-- EXAM -->
+<section class="view" id="v-exam">
+  <div id="eSetup" class="card">
+    <h2>محاكي الفاينل — 40 سؤال</h2>
+    <p class="muted">أسئلة متعددة الخيارات بدون تصحيح فوري (مثل الاختبار الحقيقي). تقدر تعلّم على السؤال وترجع له.</p>
+    <h3>النطاق</h3>
+    <div class="chips" id="eScope">
+      <button class="chip on" data-s="all">الفاينل الشامل 1–10 (تسريبات + ملزمة + أرقام جديدة)</button>
+      <button class="chip" data-s="leak">🔥 تسريبات فقط</button>
+      <button class="chip" data-s="final">شباتر 7–10 فقط</button>
+    </div>
+    <h3>الوقت</h3>
+    <div class="chips" id="eTime">
+      <button class="chip" data-m="60">60 د</button>
+      <button class="chip on" data-m="90">90 د</button>
+      <button class="chip" data-m="120">120 د</button>
+      <button class="chip" data-m="0">بدون وقت</button>
+    </div>
+    <p class="muted" style="margin-top:14px">التسريبات فيها أسئلة من كل الشباترات 1–10، فالاختبار غالباً شامل. في الوضع الشامل نصف الأسئلة تقريباً من التسريبات.</p>
+    <button class="btn" id="eStart">ابدأ الاختبار</button>
+    <div id="eHist" style="margin-top:16px"></div>
+  </div>
+  <div id="eRun" class="hide">
+    <div class="examlay">
+      <div>
+        <div id="eQ"></div>
+        <div class="row" style="margin-top:12px;justify-content:space-between">
+          <button class="btn ghost" id="ePrev">→ السابق</button>
+          <button class="btn ghost" id="eFlag">🚩 علّم</button>
+          <button class="btn" id="eNext">التالي ←</button>
+        </div>
+      </div>
+      <aside class="card" style="align-self:start;position:sticky;top:70px">
+        <div class="timer" id="eTimer">--:--</div>
+        <p class="muted" style="text-align:center;margin:4px 0 10px" id="eAnsCount"></p>
+        <div class="navgrid" id="eNav"></div>
+        <button class="btn" style="width:100%;margin-top:14px" id="eSubmit">سلّم الاختبار</button>
+      </aside>
+    </div>
+  </div>
+  <div id="eRes" class="hide"></div>
+</section>
+
+<!-- FLASH -->
+<section class="view" id="v-flash">
+  <h2>بطاقات المفاهيم والقوانين</h2>
+  <div class="chips" id="fChips"></div>
+  <div class="card flash" id="fCard" style="margin-top:16px"></div>
+  <div class="row" style="justify-content:center;margin-top:12px">
+    <button class="btn ghost" id="fPrev">→</button>
+    <span class="muted" id="fIdx"></span>
+    <button class="btn ghost" id="fNext">←</button>
+    <button class="btn ghost" id="fShuf">🔀 خلط</button>
+  </div>
+  <p class="muted" style="text-align:center">اضغط على البطاقة لقلبها</p>
+</section>
+
+<!-- MISTAKES -->
+<section class="view" id="v-mist">
+  <div class="row" style="justify-content:space-between"><h2>أخطائي</h2>
+  <div class="row"><button class="btn sm" id="mRetry">أعد حلها</button><button class="btn ghost sm" id="mClear">مسح الكل</button></div></div>
+  <div id="mList"></div>
+</section>
+</main>
+<footer style="border-top:1px solid var(--line);padding:18px 16px 28px;text-align:center;color:var(--muted);font-size:14px">
+  عندك استفسار؟ تواصل معي: <span class="ltr mono" style="color:var(--text)">+966 50 195 7818</span>
+  · <a href="https://wa.me/966501957818" target="_blank" rel="noopener" style="color:var(--accent)">واتساب</a>
+</footer>
+
+<script>
+/* ============ helpers ============ */
+const g=9.8, R=(a,b)=>a+Math.random()*(b-a), RI=(a,b)=>Math.floor(R(a,b+1)), pick=a=>a[Math.floor(Math.random()*a.length)];
+const r1=x=>Math.round(x*10)/10, r2=x=>Math.round(x*100)/100;
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rad=d=>d*Math.PI/180, deg=r=>r*180/Math.PI;
+function fmt(x){ if(!isFinite(x))return "—"; const a=Math.abs(x);
+  if(a!==0&&(a>=1e5||a<1e-3)){return x.toExponential(2).replace("e+"," × 10^").replace("e-"," × 10^-")}
+  let s = a>=100? x.toFixed(0) : a>=10? x.toFixed(1) : x.toFixed(2);
+  return s.replace(/\.0+$/,"").replace(/(\.\d*[1-9])0+$/,"$1"); }
+/* build numeric MCQ from correct value + wrong candidates */
+function num(c,wr,unit){ const u=unit?(unit==="°"?"°":" "+unit):""; const out=[fmt(c)+u];
+  const cands=wr.concat([2,0.5,1.5,0.75,3,1.25,4,0.25,-1].map(f=>c*f));
+  for(const w of cands){ if(out.length>=4)break; if(!isFinite(w))continue; const s=fmt(w)+u; if(!out.includes(s))out.push(s); }
+  return {o:out,a:0}; }
+const STORE={get(k,d){try{const v=localStorage.getItem("scph_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("scph_"+k,JSON.stringify(v))}catch(e){}}};
+
+const CH={1:"وحدات ومتجهات",2:"حركة في خط مستقيم",3:"حركة في بعدين",4:"قوانين نيوتن",5:"تطبيقات نيوتن",6:"الشغل والطاقة الحركية",7:"طاقة الوضع وحفظ الطاقة",8:"الزخم والتصادمات",9:"دوران الأجسام الجاسئة",10:"ديناميكا الدوران"};
+
+/* ============ STATIC BANK ============ */
+/* a = index of correct option in o; src: m=ملزمة, p=pearson, s=سلايدات, x=إضافي */
+const BANK=[
+// ---------- CH 7 ----------
+{c:7,src:"m",q:"A piece of fruit falls straight down. As it falls, the:",o:["gravitational force does positive work on it and the gravitational potential energy increases","gravitational force does positive work on it and the gravitational potential energy decreases","gravitational force does negative work on it and the gravitational potential energy increases","gravitational force does negative work on it and the gravitational potential energy decreases"],a:1,e:"القوة (الوزن) لتحت والإزاحة لتحت ⇐ شغل موجب. وبما أن W_grav = −ΔU فالشغل الموجب يعني U تقل.",f:"W_grav = −ΔU_grav"},
+{c:7,src:"m",q:"A force F causes a 2 kg box to slide up an incline from point A to point B. The incline length AB = 5.6 m and point B is 1.8 m higher than A. The gravitational potential energy gained by the box is:",o:["35.28 J","28.40 J","88 J","270 J"],a:0,e:"طاقة الوضع تعتمد على الارتفاع الرأسي فقط (1.8 m) وليس طول المنحدر.",f:"ΔU = mgh = 2(9.8)(1.8) = 35.28 J"},
+{c:7,src:"m",q:"A block is released from rest on a frictionless incline. When the moving block is in contact with a spring and compressing it, what is happening to U_grav and U_el?",o:["U_grav and U_el are both increasing","U_grav and U_el are both decreasing","U_grav is increasing; U_el is decreasing","U_grav is decreasing; U_el is increasing"],a:3,e:"الجسم ما زال ينزل ⇐ U_grav تقل، والنابض ينضغط أكثر ⇐ U_el = ½kx² تزيد."},
+{c:7,src:"m",q:"A skateboarder (total mass 25.0 kg) starts from rest and moves down a frictionless quarter-circle ramp of radius R = 3.00 m. His speed at the bottom of the ramp is:",o:["7.67 m/s","5 m/s","10.3 m/s","zero"],a:0,e:"حفظ الطاقة: mgR = ½mv² والكتلة تختصر. الارتفاع = نصف القطر.",f:"v = √(2gR) = √(2·9.8·3) = 7.67 m/s"},
+{c:7,src:"m",q:"You toss a 0.150 kg baseball straight upward so that it leaves your hand moving at 20.0 m/s. The ball reaches a maximum height y₂. What is the speed of the ball when it is at a height of y₂/2?",o:["10.0 m/s","less than 10.0 m/s but greater than zero","greater than 10.0 m/s","zero"],a:2,e:"عند نصف الارتفاع نصف الطاقة الحركية تحولت لوضع ⇐ K = ½K₀ ⇐ v = v₀/√2 ≈ 14.1 m/s، أكبر من 10.",f:"v = 20/√2 = 14.1 m/s"},
+{c:7,src:"m",q:"A glider with mass m = 0.200 kg sits on a frictionless horizontal air track, connected to a spring with k = 5.00 N/m. You stretch the spring 0.100 m and release it from rest. Its speed when x = 0.080 m is:",o:["0.3 m/s","zero","0.5 m/s","3 m/s"],a:0,e:"½kA² = ½kx² + ½mv²",f:"v = √[k(A²−x²)/m] = √[5(0.01−0.0064)/0.2] = √0.09 = 0.3 m/s"},
+{c:7,src:"m",q:"Two frictionless ramps have the same heights y₁ and y₂; one is straight and one is curved. A block of mass m is released from rest at the left-hand end of each. Which block arrives at the right-hand end with the greater speed?",o:["The block on the curved track","The block on the straight track","Both blocks arrive with the same speed","The answer depends on the shape of the curved track"],a:2,e:"الجاذبية قوة محافظة: الشغل يعتمد على نقطتي البداية والنهاية فقط، لا على شكل المسار."},
+{c:7,src:"m",q:"You push a block up an inclined ramp at a constant speed. There is friction between the block and the ramp. The rate at which the internal energy of the block and ramp increases is:",o:["greater than the rate at which you do work on the block","the same as the rate at which you do work on the block","less than the rate at which you do work on the block, but not zero","zero"],a:2,e:"شغلك يتوزع: جزء يرفع طاقة الوضع (الجسم يطلع) وجزء يتحول حرارة بالاحتكاك. فمعدل زيادة الطاقة الداخلية أقل من معدل شغلك لكن ليس صفر."},
+{c:7,src:"m",q:"A 25.0 kg skateboarder starts from rest at the top of a quarter-circle ramp of radius 3.00 m. The ramp is NOT frictionless, and his speed at the bottom is only 6.00 m/s. What is the magnitude of the work done on him by friction?",o:["285 J","450 J","735 J","250 J"],a:0,e:"W_f = ΔK + ΔU = ½mv² − mgR",f:"W_f = ½(25)(36) − 25(9.8)(3) = 450 − 735 = −285 J ⇒ |W_f| = 285 J"},
+{c:7,src:"m",q:"You slide a 40.0 kg futon across a room. Path 1 is a straight line of 2.50 m. Path 2 is an L-shaped path of 2.00 m then 1.50 m. μk = 0.200. How much more work must you do to push the futon along path 2 than path 1? (constant speed)",o:["78 J","196 J","274 J","Same amount of work"],a:0,e:"الاحتكاك قوة غير محافظة ⇐ الشغل يعتمد على طول المسار. f = μk·mg = 78.4 N. الفرق في المسافة = 3.5 − 2.5 = 1 m.",f:"ΔW = 78.4 × 1.0 ≈ 78 J"},
+{c:7,src:"p",q:"A block slides down a frictionless inclined ramp. If the ramp angle is 25° and its length is 29 m, find the speed of the block at the bottom, assuming it started from rest at the top.",o:["15.5 m/s","22.9 m/s","240 m/s","11.0 m/s"],a:0,e:"الارتفاع h = L sinθ",f:"h = 29 sin25° = 12.26 m\nv = √(2gh) = 15.5 m/s"},
+{c:7,src:"p",q:"A potential energy function is given by U(x) = (3.00 N)x − (1.00 N/m²)x³. At what position(s) is the force equal to zero?",o:["1.00 m and −1.00 m","0.00 m, √3 m and −√3 m","√6 m and −√6 m","3.00 m and −3.00 m"],a:0,e:"F = −dU/dx",f:"F = −(3 − 3x²) = 0 ⇒ x² = 1 ⇒ x = ±1 m"},
+{c:7,src:"p",q:"A force F raises a 5 kg box up to a height of 15 m. The gravitational potential energy gained by the box is:",o:["735 J","830 J","1105 J","900 J"],a:0,f:"U = mgh = 5(9.8)(15) = 735 J",e:"قانون مباشر."},
+{c:7,src:"p",q:"An object is attached to a hanging unstretched ideal spring and slowly lowered to its equilibrium position, 6.9 cm below the starting point. If instead it was dropped from rest, how far would it stretch the spring at maximum elongation?",o:["14 cm","20 cm","6.9 cm","28 cm"],a:0,e:"إنزال بطيء: mg = kd. إسقاط: mgx = ½kx² ⇒ x = 2mg/k = 2d.",f:"x = 2 × 6.9 ≈ 14 cm"},
+{c:7,src:"p",q:"A child's train slides from a height of 10 m (point A, starting from rest) down to a height of 7 m (point B) on a frictionless track. The speed of the train at point B is:",o:["7.67 m/s","9.12 m/s","10.68 m/s","5.58 m/s"],a:0,f:"v = √(2gΔh) = √(2·9.8·3) = 7.67 m/s",e:"المهم الفرق في الارتفاع (3 m)."},
+{c:7,src:"p",q:"A 60.0 kg person drops from rest a distance of 1.20 m to a platform of negligible mass supported by a stiff spring. The platform drops 6.00 cm before the person comes to rest. What is the spring constant?",o:["4.12 × 10⁵ N/m","2.56 × 10⁵ N/m","5.45 × 10⁴ N/m","3.92 × 10⁵ N/m"],a:0,e:"انتبه: الارتفاع الكلي للسقوط = 1.20 + 0.06",f:"mg(h + x) = ½kx²\nk = 2(60)(9.8)(1.26)/(0.06)² = 4.12 × 10⁵ N/m"},
+{c:7,src:"p",q:"A particle of mass m hangs from the ceiling by a massless string of length 1.0 m. It is released from rest when the string makes 30° with the downward vertical. Its speed at the lowest point is:",o:["1.62 m/s","2 m/s","0.5 m/s","zero"],a:0,f:"h = L(1 − cosθ) = 1(1 − cos30°) = 0.134 m\nv = √(2gh) = 1.62 m/s",e:"البندول: الارتفاع h = L(1−cosθ)."},
+{c:7,src:"p",q:"A projectile is fired from ground level at 40.0° above horizontal at 30.0 m/s. What is its speed when it reaches a height equal to 50.0% of its maximum height?",o:["26.7 m/s","27.4 m/s","26.0 m/s","28.7 m/s"],a:0,e:"vx ثابتة، و vy² تنقص للنصف عند نصف أقصى ارتفاع.",f:"vx = 30cos40 = 22.98, vy₀ = 30sin40 = 19.28\nvy² = 19.28²/2 = 185.9\nv = √(22.98² + 185.9) = 26.7 m/s"},
+{c:7,src:"p",q:"A pendulum bob of mass 405 kg reaches a maximum height of 2 m above its lowest point. Its speed at the lowest point is:",o:["6.26 m/s","7.2 m/s","5.30 m/s","8.6 m/s"],a:0,f:"v = √(2gh) = √(2·9.8·2) = 6.26 m/s",e:"الكتلة ما لها دور."},
+{c:7,src:"s",q:"The work done by a conservative force on a particle moving around a closed path is:",o:["zero","always positive","always negative","equal to the change in kinetic energy only if friction acts"],a:0,e:"من خصائص القوة المحافظة: الشغل في مسار مغلق = صفر، ومستقل عن المسار، وقابل للانعكاس."},
+{c:7,src:"s",q:"Which of the following forces is NON-conservative?",o:["Kinetic friction","Gravity","Ideal spring force","Weight"],a:0,e:"الاحتكاك يبدد الطاقة (حرارة) والشغل يعتمد على المسار."},
+{c:7,src:"s",q:"The elastic potential energy of an ideal spring:",o:["is never negative","is negative when the spring is compressed","depends linearly on x","is zero at maximum compression"],a:0,e:"U_el = ½kx² و x² دائماً موجبة، والمنحنى قطع مكافئ (parabola)."},
+{c:7,src:"s",q:"The law of conservation of energy (including internal energy) can be written as:",o:["ΔK + ΔU + ΔU_int = 0","ΔK = ΔU","K + U = ΔU_int","ΔK − ΔU = 0"],a:0,e:"الطاقة لا تفنى ولا تستحدث، تتحول من شكل لآخر."},
+{c:7,src:"s",q:"The graph of elastic potential energy U_el versus extension x for an ideal spring is a:",o:["parabola","straight line through the origin","hyperbola","horizontal line"],a:0,e:"U = ½kx² ⇐ قطع مكافئ."},
+{c:7,src:"x",q:"A 2.0 kg block is dropped from rest 5.0 m above the ground. Ignoring air resistance, its kinetic energy just before hitting the ground is:",o:["98 J","49 J","9.8 J","196 J"],a:0,f:"K = mgh = 2(9.8)(5) = 98 J",e:"كل طاقة الوضع تحولت حركية."},
+{c:7,src:"x",q:"For a conservative force, the relation between the force and the potential energy function in one dimension is:",o:["F(x) = −dU/dx","F(x) = dU/dx","F(x) = −∫U dx","F(x) = U/x"],a:0,e:"القوة = سالب مشتقة طاقة الوضع. القوة صفر عند نقاط الاتزان (قمة أو قاع منحنى U)."},
+{c:7,src:"x",q:"On a U(x) graph, a particle moving under a conservative force has its greatest speed where:",o:["U(x) is minimum","U(x) is maximum","the slope of U(x) is maximum","U(x) = 0 only"],a:0,e:"E = K + U ثابتة ⇐ أكبر K (أكبر سرعة) عند أقل U."},
+// ---------- CH 8 ----------
+{c:8,src:"m",q:"A force was applied on an object of mass 50 kg which changed its speed from 13 m/s to 45 m/s. The momentum for each speed is:",o:["650 kg·m/s & 2250 kg·m/s","730 kg·m/s & 4450 kg·m/s","850 kg·m/s & 3250 kg·m/s","450 kg·m/s & 6550 kg·m/s"],a:0,f:"p₁ = 50×13 = 650 ;  p₂ = 50×45 = 2250 kg·m/s",e:"p = mv"},
+{c:8,src:"m",q:"A ball (mass 0.40 kg) is initially moving to the left at 30 m/s. After hitting the wall, it moves to the right at 20 m/s. What is the impulse of the net force on the ball during the collision?",o:["20 kg·m/s, to the right","20 kg·m/s, to the left","4.0 kg·m/s, to the right","4.0 kg·m/s, to the left"],a:0,e:"خذ اليمين موجب: v₁ = −30، v₂ = +20. الإشارة مهمة جداً! (الفخ: 0.4×(30−20) = 4)",f:"J = m(v₂ − v₁) = 0.4(20 − (−30)) = +20 kg·m/s → right"},
+{c:8,src:"m",q:"During a collision with a wall, the velocity of a 0.200 kg ball changes from 20 m/s toward the wall to 12.0 m/s away from the wall. If the contact time is 60.0 ms, the magnitude of the average force on the ball is:",o:["107 N","40.0 N","16.7 N","26.7 N"],a:0,e:"السرعتان باتجاهين متعاكسين ⇐ نجمعهما. وحوّل ms إلى s.",f:"Δp = 0.2(12 + 20) = 6.4 kg·m/s\nF = 6.4/0.060 = 107 N"},
+{c:8,src:"m",q:"On a smooth horizontal frictionless floor, an object slides into a spring which is attached to another stationary mass. Afterward, both objects are moving at the same speed. What is conserved during this interaction?",o:["Momentum and mechanical energy","Momentum only","Momentum and kinetic energy","Momentum and potential energy"],a:0,e:"لا قوى خارجية ⇐ الزخم محفوظ. والنابض مثالي (قوة محافظة) ⇐ الطاقة الميكانيكية (K + U_spring) محفوظة. لكن K وحدها لا، لأن جزء منها مخزن في النابض."},
+{c:8,src:"m",q:"A baseball is thrown vertically upward and feels no air resistance. As it is rising:",o:["momentum is not conserved, but mechanical energy is conserved","momentum and mechanical energy are conserved","momentum and kinetic energy are conserved","kinetic energy is conserved, but momentum is not"],a:0,e:"الجاذبية قوة خارجية تغيّر السرعة ⇐ الزخم غير محفوظ. ولا يوجد احتكاك ⇐ الطاقة الميكانيكية محفوظة."},
+{c:8,src:"m",q:"A 1.2 kg toy bomb slides along the +x axis at 0.50 m/s. At the origin it explodes into two fragments. Fragment 1 (0.40 kg) moves at 0.90 m/s along the negative y-axis. The angle θ that the velocity of fragment 2 makes with the x-axis is closest to:",o:["31°","53°","37°","59°"],a:0,e:"حفظ الزخم في x و y. زخم الشظية 2 = (0.6 , +0.36).",f:"px: 1.2(0.5) = 0.6\npy: 0 = 0.4(−0.9) + p₂y ⇒ p₂y = 0.36\nθ = tan⁻¹(0.36/0.6) = 31°"},
+{c:8,src:"m",q:"Two objects of the same mass move along the same line in opposite directions. The first moves with speed v. They collide, stick together, and move with speed 0.100v in the direction of the first mass. What was the speed of the second mass before the collision?",o:["0.800 v","1.20 v","10.0 v","0.900 v"],a:0,f:"mv − mu = 2m(0.1v) ⇒ u = v − 0.2v = 0.8v",e:"تصادم غير مرن تماماً."},
+{c:8,src:"m",q:"Glider A (0.50 kg) moves at +2.0 m/s and glider B (0.30 kg) moves at −2.0 m/s on a frictionless air track. They stick together on collision. The common final velocity is:",o:["0.5 m/s","0.2 m/s","0.9 m/s","1.2 m/s"],a:0,f:"v = (0.5·2 + 0.3·(−2))/(0.8) = 0.4/0.8 = 0.5 m/s",e:"حفظ الزخم مع الانتباه للإشارات."},
+{c:8,src:"m",q:"In the previous question (A: 0.50 kg at +2.0 m/s, B: 0.30 kg at −2.0 m/s, stick together at 0.5 m/s), the ratio of final to initial kinetic energy K₂/K₁ is:",o:["1/16","1/2","1/4","1/8"],a:0,f:"K₁ = ½(0.5)(4) + ½(0.3)(4) = 1.6 J\nK₂ = ½(0.8)(0.25) = 0.1 J ⇒ ratio = 1/16",e:"لا تستخدم m_A/(m_A+m_B) هنا لأن B ليس ساكناً!"},
+{c:8,src:"m",q:"A 4 kg block moving at 1.8 m/s collides with a 6 kg block moving at 0.2 m/s in the same direction. After the collision, the 4 kg block moves at 0.6 m/s and the 6 kg block at 1.4 m/s (same direction). The collision is:",o:["not possible","perfectly elastic","partially inelastic","completely inelastic"],a:0,e:"افحص الزخم أولاً! قبل: 4(1.8)+6(0.2) = 8.4. بعد: 4(0.6)+6(1.4) = 10.8. الزخم غير محفوظ ⇐ مستحيل.",f:"p_before = 8.4 ≠ p_after = 10.8"},
+{c:8,src:"m",q:"A 1.0 kg object travelling at 1.0 m/s collides head-on with a 2.0 kg object initially at rest. If the collision is perfectly elastic, the velocities after impact are:",o:["v₁ = −1/3 m/s and v₂ = 2/3 m/s","v₁ = −2/3 m/s and v₂ = 1/3 m/s","v₁ = −1/3 m/s and v₂ = 1/3 m/s","v₁ = −2/3 m/s and v₂ = 2/3 m/s"],a:0,f:"v₁ = (m₁−m₂)/(m₁+m₂)·v = (−1/3) m/s\nv₂ = 2m₁/(m₁+m₂)·v = (2/3) m/s",e:"قوانين التصادم المرن مع جسم ساكن."},
+{c:8,src:"m",q:"Two objects with different masses collide with and stick to each other. Compared to before the collision, the system after has:",o:["the same total momentum but less total kinetic energy","the same total momentum and the same total kinetic energy","less total momentum but the same total kinetic energy","less total momentum and less total kinetic energy"],a:0,e:"أي تصادم: الزخم محفوظ. الالتصاق = غير مرن تماماً ⇐ تفقد طاقة حركية."},
+{c:8,src:"m",q:"Block A (1.00 kg) and block B (3.00 kg) are forced together, compressing a spring between them, then released from rest on a frictionless surface. How does p_A compare to p_B (magnitudes)?",o:["p_A = p_B","p_A = p_B/3","p_A = p_B/9","p_A = 3p_B"],a:0,e:"الزخم الكلي البدائي صفر ⇐ الزخمان متساويان في المقدار ومتعاكسان."},
+{c:8,src:"m",q:"Block A (1.00 kg) and block B (3.00 kg) are pushed apart from rest by a compressed spring on a frictionless surface. How does K_A compare to K_B?",o:["K_A = 3K_B","K_A = K_B","K_A = K_B/3","K_A = K_B/9"],a:0,e:"p متساوية و K = p²/2m ⇐ الكتلة الأصغر طاقتها أكبر بنسبة الكتل.",f:"K_A/K_B = m_B/m_A = 3"},
+{c:8,src:"m",q:"Block A (1.00 kg) moves to the right at 6.00 m/s toward block B (3.00 kg), which is at rest, on a frictionless surface. The velocity of the center of mass of the two blocks before they collide is:",o:["1.50 m/s, to the right","6.00 m/s, to the right","3.00 m/s, to the right","zero"],a:0,f:"v_cm = (1·6 + 3·0)/4 = 1.5 m/s",e:"وسرعة مركز الكتلة تبقى نفسها بعد التصادم (لا قوى خارجية)."},
+{c:8,src:"p",q:"A tennis player hits a ball and gives it a change in momentum of 3.3 kg·m/s over 5.0 ms. The magnitude of the net average force on the ball is:",o:["660 N","720 N","500 N","890 N"],a:0,f:"F = Δp/Δt = 3.3/0.005 = 660 N",e:"حوّل ms ← s."},
+{c:8,src:"p",q:"A 4.88 kg object with speed 3.14 m/s strikes a steel plate at an angle of 42.0° with the plate surface and rebounds at the same speed and angle. The magnitude of the change in its linear momentum is:",o:["20.5 kg·m/s","10.2 kg·m/s","33.8 kg·m/s","25.4 kg·m/s"],a:0,e:"المركبة الموازية للسطح لا تتغير، والعمودية تنعكس.",f:"Δp = 2mv sin42° = 2(4.88)(3.14)(0.669) = 20.5 kg·m/s"},
+{c:8,src:"p",q:"A 0.50 kg ball moving to the left at 30 m/s hits a wall and moves to the right at 20 m/s. The impulse of the net force on the ball is:",o:["25 kg·m/s, right","21 kg·m/s, right","23.77 kg·m/s, right","28.2 kg·m/s, right"],a:0,f:"J = 0.5(20 + 30) = 25 kg·m/s → right",e:"اتجاهين متعاكسين ⇐ جمع."},
+{c:8,src:"p",q:"The velocity of a 0.200 kg ball changes from 15 m/s toward a wall to 12.0 m/s away from it. If the contact time is 60.0 ms, the average force magnitude is:",o:["90 N","80 N","100 N","120 N"],a:0,f:"F = 0.2(15 + 12)/0.06 = 90 N",e:""},
+{c:8,src:"p",q:"A 0.100 kg ball traveling horizontally on a frictionless surface approaches a very massive stone at 20.0 m/s perpendicular to it and rebounds with 70.0% of its initial kinetic energy. What is the magnitude of the change in momentum of the stone?",o:["3.67 kg·m/s","0.327 kg·m/s","0.000 kg·m/s","0.392 kg·m/s"],a:0,e:"تغير زخم الحجر = تغير زخم الكرة (حفظ الزخم) حتى لو ما تحرك الحجر تقريباً.",f:"v' = 20√0.7 = 16.73 m/s\nΔp = 0.1(20 + 16.73) = 3.67 kg·m/s"},
+{c:8,src:"p",q:"A uniform piece of wire, 20 cm long, is bent at a right angle in the center to give it an L-shape. How far from the bend is the center of mass?",o:["3.5 cm","5.0 cm","7.1 cm","2.5 cm"],a:0,e:"كل ضلع 10 cm ومركز كتلته عند 5 cm. مركز الكتلة الكلي عند (2.5 , 2.5).",f:"d = √(2.5² + 2.5²) = 3.54 cm"},
+{c:8,src:"p",q:"A 2.00 m rod of negligible mass connects two small objects at its ends. One is 1.00 kg and the other is unknown. The center of mass is 1.45 m from the 1.00 kg object. The other mass is:",o:["2.64 kg","2.11 kg","4.22 kg","3.16 kg"],a:0,f:"1.00 × 1.45 = m × 0.55 ⇒ m = 2.64 kg",e:"مركز الكتلة أقرب للكتلة الأكبر."},
+{c:8,src:"s",q:"The SI unit of impulse is:",o:["N·s (equivalent to kg·m/s)","N/s","J·s","kg·m/s²"],a:0,e:"J = FΔt ⇐ N·s، وهي نفس وحدة الزخم."},
+{c:8,src:"s",q:"On a force–time graph, the impulse is represented by:",o:["the area under the curve","the slope of the curve","the maximum force","the average of the time values"],a:0,e:"J = ∫F dt = F_avg Δt"},
+{c:8,src:"s",q:"In which type of collision is the total kinetic energy conserved?",o:["Elastic collisions only","Inelastic collisions only","Completely inelastic collisions","All collisions"],a:0,e:"الزخم محفوظ في كل التصادمات، أما K ففي المرن فقط."},
+{c:8,src:"s",q:"In an elastic head-on collision, body A hits body B (at rest) of equal mass. After the collision:",o:["A stops and B moves with A's original velocity","both move together with half the speed","A reverses direction with the same speed","B stays at rest"],a:0,e:"كتل متساوية + مرن ⇐ تبادل السرعات."},
+{c:8,src:"s",q:"In an elastic collision, a light body A hits a much more massive body B at rest. Then:",o:["A reverses its velocity and B hardly moves","A stops and B moves with A's speed","B moves with about twice A's speed","both stop"],a:0,e:"(إذا كان B أخف بكثير: A يتباطأ قليلاً و B ينطلق بقرابة ضعف سرعة A.)"},
+{c:8,src:"s",q:"For a completely inelastic collision where B is initially at rest, the ratio K₂/K₁ equals:",o:["m_A/(m_A + m_B)","m_B/(m_A + m_B)","(m_A + m_B)/m_A","1"],a:0,e:"قانون مهم في الملزمة."},
+{c:8,src:"s",q:"If the net external force on a system of particles is zero, then:",o:["the velocity of the center of mass is constant","the center of mass must be at rest","each particle moves with constant velocity","the kinetic energy is constant"],a:0,e:"F_net = M·a_cm = 0 ⇐ v_cm ثابتة."},
+{c:8,src:"x",q:"Three particles (total mass 16 kg) experience external forces whose vector sum has magnitude 18.6 N. The magnitude of the acceleration of their center of mass is:",o:["1.16 m/s²","0.74 m/s²","2.36 m/s²","4.02 m/s²"],a:0,f:"a_cm = F_net/M = 18.6/16 = 1.16 m/s²",e:"F_net = M a_cm (الملزمة: 4 kg + 4 kg + 8 kg)."},
+{c:8,src:"x",q:"Masses: 3 kg at (0,0), 4 kg at (1,2) m, 8 kg at (2,1) m. The center of mass is located at:",o:["(1.33, 1.07) m","(1.07, 1.33) m","(1.00, 1.00) m","(1.50, 1.20) m"],a:0,f:"x = (0 + 4 + 16)/15 = 1.33 m\ny = (0 + 8 + 8)/15 = 1.07 m",e:"x_cm = Σmx/M ، y_cm = Σmy/M"},
+// ---------- CH 9 ----------
+{c:9,src:"m",q:"A turbine blade of radius 5 cm rotates through an angle of 60°. The angle of rotation in radians is:",o:["π/3 rad","π/2 rad","π/4 rad","60 rad"],a:0,f:"60 × (2π/360) = π/3",e:"θ(rad) = θ(deg) × π/180"},
+{c:9,src:"m",q:"A turbine blade of radius 5 cm rotates through an angle of 60°. The length of the arc swept by its tip is:",o:["5.23 cm","2.74 cm","3.21 cm","10.48 cm"],a:0,f:"s = rθ = 5 × π/3 = 5.24 cm",e:"θ لازم بالراديان."},
+{c:9,src:"m",q:"The angular position of a 0.18 m radius flywheel is θ = 2t³ rad. θ at t = 2 s is:",o:["16 rad","4 rad","8 rad","24 rad"],a:0,f:"θ = 2(2)³ = 16 rad",e:""},
+{c:9,src:"s",q:"The angular position of a flywheel is θ = 2t³ rad. θ in degrees at t = 2 s is about:",o:["917°","180°","16°","360°"],a:0,f:"16 rad × 180/π = 917°",e:""},
+{c:9,src:"m",q:"A DVD is initially at rest and rotates with constant angular acceleration α. After rotating through an angle θ its angular speed is ω. If instead the acceleration is doubled to 2α, after rotating through the same angle θ its angular speed will be:",o:["√2 ω","2ω","ω","ω/√2"],a:0,f:"ω² = 2αθ ⇒ ω ∝ √α ⇒ ω' = √2 ω",e:"مثل v² = 2ax."},
+{c:9,src:"m",q:"A DVD starts from rest with line PQ along the +x axis and turns with constant α = 5.0 rad/s². At t = 0.40 s, the angle between PQ and the +x axis is:",o:["0.40 rad","0.80 rad","1.0 rad","1.6 rad"],a:0,f:"θ = ½αt² = ½(5)(0.16) = 0.40 rad",e:""},
+{c:9,src:"m",q:"The angular position of a flywheel is θ = 2t³ rad. The average angular acceleration from t₁ = 2 s to t₂ = 5 s is:",o:["42 rad/s²","24 rad/s²","60 rad/s²","12 rad/s²"],a:0,f:"ω = dθ/dt = 6t²\nω(5) = 150, ω(2) = 24\nα_av = (150 − 24)/3 = 42 rad/s²",e:"أول اشتق للحصول على ω، ثم خذ الفرق."},
+{c:9,src:"s",q:"The angular position of a flywheel is θ = 2t³ rad. The average angular velocity from t₁ = 2 s to t₂ = 5 s is:",o:["78 rad/s","24 rad/s","150 rad/s","12 rad/s"],a:0,f:"θ(5) = 250, θ(2) = 16\nω_av = (250 − 16)/3 = 78 rad/s",e:"المتوسط = Δθ/Δt (لا تشتق)."},
+{c:9,src:"s",q:"The angular position of a 0.18 m radius flywheel is θ = 2t³ rad. The distance a particle on the rim moves from t₁ = 2 s to t₂ = 5 s is:",o:["42.1 m","45 m","2.88 m","27 m"],a:0,f:"Δθ = 250 − 16 = 234 rad\ns = rΔθ = 0.18 × 234 = 42.1 m",e:""},
+{c:9,src:"m",q:"A turbine blade has a radius of 80 cm. At a certain instant it rotates at 10 rad/s and its angular speed is increasing at 50 rad/s². The linear speed of the tip is:",o:["8 m/s","4 m/s","5 m/s","20 m/s"],a:0,f:"v = rω = 0.8 × 10 = 8 m/s",e:""},
+{c:9,src:"m",q:"A turbine blade has a radius of 80 cm, rotating at 10.0 rad/s with angular acceleration 50 rad/s². The centripetal (radial) acceleration of its tip is:",o:["80 m/s²","40 m/s²","50 m/s²","20 m/s²"],a:0,f:"a_rad = rω² = 0.8 × 100 = 80 m/s²",e:"والتسارع المماسي a_tan = rα = 40 m/s² (فخ!)."},
+{c:9,src:"x",q:"A turbine blade has radius 80 cm, rotating at 10.0 rad/s with angular acceleration 50 rad/s². The tangential acceleration of its tip is:",o:["40 m/s²","80 m/s²","50 m/s²","8 m/s²"],a:0,f:"a_tan = rα = 0.8 × 50 = 40 m/s²",e:""},
+{c:9,src:"p",q:"The angular acceleration of a wheel is α = 40t³ − 11t⁴ (rad/s²). If the wheel starts from rest at t = 0, when is the next time it is at rest?",o:["4.5 s","3.2 s","7.4 s","6.1 s"],a:0,e:"كامل α للحصول على ω واجعلها صفر.",f:"ω = 10t⁴ − 2.2t⁵ = t⁴(10 − 2.2t) = 0\nt = 10/2.2 = 4.5 s"},
+{c:9,src:"p",q:"A turbine blade rotates with angular velocity ω(t) = 5.00 − 0.60t² (rad/s). The angular acceleration at t = 3.9 s is:",o:["−4.68 rad/s²","−5.62 rad/s²","3.74 rad/s²","2.81 rad/s²"],a:0,f:"α = dω/dt = −1.2t = −1.2(3.9) = −4.68 rad/s²",e:""},
+{c:9,src:"p",q:"A drum rotates at 12.60 rad/s, then slows at a constant rate of 4.20 rad/s². The time for it to come to rest is:",o:["3 s","3.5 s","6.3 s","4.2 s"],a:0,f:"t = ω₀/|α| = 12.6/4.2 = 3 s",e:""},
+{c:9,src:"p",q:"The angular position of a 0.3 m radius flywheel is θ = 2t³ rad. The distance a particle on the rim moves from t₁ = 2 s to t₂ = 5 s is:",o:["70.2 m","46.8 m","58.5 m","35.1 m"],a:0,f:"s = 0.3 × (250 − 16) = 70.2 m",e:""},
+{c:9,src:"s",q:"One complete revolution equals:",o:["2π rad","π rad","π/2 rad","360 rad"],a:0,e:"360° = 2π rad ، 180° = π rad"},
+{c:9,src:"s",q:"If the angular acceleration and the angular velocity of a rotating body point in opposite directions, the rotation is:",o:["slowing down","speeding up","at constant speed","reversing instantly"],a:0,e:"نفس الاتجاه ⇐ تتسارع، متعاكسين ⇐ تتباطأ."},
+{c:9,src:"s",q:"A disk rotates counterclockwise as seen from above the +z axis. By the right-hand rule, its angular velocity vector points:",o:["along +z","along −z","in the plane of the disk","tangent to the rim"],a:0,e:"عكس عقارب الساعة ⇐ ω_z موجبة، مع عقارب الساعة ⇐ سالبة."},
+{c:9,src:"s",q:"For a point on a rotating rigid body at distance r from the axis, which relation is correct?",o:["v = rω","v = ω/r","a_rad = rα","s = θ/r"],a:0,e:"s = rθ ، v = rω ، a_tan = rα ، a_rad = v²/r = ω²r"},
+{c:9,src:"s",q:"A body rotates about a fixed axis with constant angular acceleration. Which equation is correct?",o:["ω² = ω₀² + 2α(θ − θ₀)","ω = ω₀ + αt²","θ = θ₀ + ωt²","ω² = ω₀² + αt"],a:0,e:"نفس معادلات الحركة الخطية مع x→θ ، v→ω ، a→α."},
+{c:9,src:"x",q:"A wheel spins at 300 rev/min. Its angular speed in rad/s is about:",o:["31.4 rad/s","5 rad/s","300 rad/s","18.8 rad/s"],a:0,f:"300 × 2π / 60 = 31.4 rad/s",e:""},
+// ---------- CH 10 ----------
+{c:10,src:"m",q:"A plumber applies his 900 N weight at a point 0.80 m from the center of a pipe fitting. The wrench handle makes an angle of 19° with the horizontal (so the angle between r and F is 71°). The magnitude of the torque he applies is:",o:["680 N·m","740 N·m","720 N·m","235 N·m"],a:0,f:"τ = rF sinφ = 0.8 × 900 × sin71° = 681 N·m",e:"الوزن رأسي والمقبض بزاوية 19° مع الأفقي ⇐ الزاوية بين r و F = 90 − 19 = 71°. (الفخ: sin19 تعطي 235)"},
+{c:10,src:"m",q:"A force F = (4 N)î + (3 N)ĵ acts on an object at position r = (6 m)k̂. The torque about the origin is:",o:["(−18 N·m)î + (24 N·m)ĵ","zero","(24 N·m)î + (18 N·m)ĵ","(−24 N·m)î − (18 N·m)ĵ"],a:0,e:"τ = r × F. استخدم: k̂×î = ĵ و k̂×ĵ = −î.",f:"τ = 6k̂ × (4î + 3ĵ) = 24(k̂×î) + 18(k̂×ĵ) = 24ĵ − 18î"},
+{c:10,src:"m",q:"A 0.25 kg particle rotates about a point at distance 3 m with speed v = 6t² (m/s). The angular momentum of the particle at t = 3 s is:",o:["40.5 kg·m²/s","18.4 kg·m²/s","65.7 kg·m²/s","96.8 kg·m²/s"],a:0,f:"v(3) = 54 m/s\nL = mvr = 0.25 × 54 × 3 = 40.5 kg·m²/s",e:""},
+{c:10,src:"m",q:"A 0.25 kg particle rotates about a point at distance 3 m with speed v = 6t² (m/s). The torque of the net force on it at t = 2 s is:",o:["18 N·m","8 N·m","10 N·m","12 N·m"],a:0,f:"τ = dL/dt = m r (dv/dt) = 0.25 × 3 × 12t\nat t = 2: τ = 18 N·m",e:"العزم = معدل تغير الزخم الزاوي."},
+{c:10,src:"p",q:"A 0.5 kg particle rotates about a point at distance 4 m with speed v = 6t² (m/s). The angular momentum at t = 2 s is:",o:["48 kg·m²/s","54 kg·m²/s","66 kg·m²/s","60 kg·m²/s"],a:0,f:"v(2) = 24 ⇒ L = 0.5 × 24 × 4 = 48",e:""},
+{c:10,src:"p",q:"A plumber applies a force of 940 N at a point 0.80 m from the center of a fitting. The wrench handle makes 19° with the horizontal and the force is vertical. The magnitude of the torque is:",o:["711 N·m","575 N·m","605 N·m","595 N·m"],a:0,f:"τ = 0.8 × 940 × sin71° = 711 N·m",e:""},
+{c:10,src:"p",q:"A 0.25 kg particle rotates about a point at distance 2 m with speed v = 6t² (m/s). The torque of the net force at t = 2 s is:",o:["12 N·m","24 N·m","15 N·m","8 N·m"],a:0,f:"τ = m r (12t) = 0.25 × 2 × 24 = 12 N·m",e:""},
+{c:10,src:"p",q:"A 95 N force exerted at the end of a 0.49 m long torque wrench gives a torque of 15 N·m. The angle (less than 90°) between the wrench handle and the force is:",o:["19°","27°","23°","15°"],a:0,f:"sinφ = τ/(rF) = 15/(0.49 × 95) = 0.322 ⇒ φ = 19°",e:""},
+{c:10,src:"p",q:"A 95 N force exerted at the end of a 0.32 m long wrench gives a torque of 15 N·m. The angle between the wrench handle and the force is:",o:["30°","50°","40°","19°"],a:0,f:"sinφ = 15/(0.32 × 95) = 0.493 ⇒ φ ≈ 30°",e:""},
+{c:10,src:"s",q:"Torque is defined as:",o:["τ = r × F","τ = F × r","τ = r · F","τ = F/r"],a:0,e:"الترتيب مهم: r أولاً. المقدار τ = rF sinφ = F·l (l ذراع القوة)."},
+{c:10,src:"s",q:"The SI unit of torque is:",o:["N·m","J/s","N/m","kg·m/s"],a:0,e:"N·m (لا نسميها جول رغم نفس الأبعاد)."},
+{c:10,src:"s",q:"A force applied at a point whose line of action passes through the rotation axis produces a torque that is:",o:["zero","maximum","equal to rF","negative"],a:0,e:"φ = 0 أو 180° ⇐ sinφ = 0 ⇐ τ = 0. أكبر عزم عند φ = 90°."},
+{c:10,src:"s",q:"The rate of change of angular momentum of a particle equals:",o:["the torque of the net force on it","its moment of inertia","the net force on it","its angular velocity"],a:0,e:"dL/dt = Στ (نظير dp/dt = ΣF)"},
+{c:10,src:"s",q:"The angular momentum of a particle of mass m moving with speed v at perpendicular distance l from point O has magnitude:",o:["L = mvl","L = mv/l","L = ½mv²l","L = mvl²"],a:0,e:"L = r × p ، L = mvr sinφ = mvl. اتجاهه عمودي على مستوى الحركة."},
+{c:10,src:"s",q:"Four forces of equal magnitude act on a wrench at different points. The force producing the greatest torque about O is the one that:",o:["has the largest lever arm (perpendicular distance from O to its line of action)","is applied closest to O","points directly toward O","is parallel to the wrench"],a:0,e:"τ = F·l ، فالقوى المتساوية: الأكبر ذراعاً ⇐ الأكبر عزماً."},
+{c:10,src:"x",q:"A 50 N force is applied perpendicular to a door at 0.80 m from the hinges. The torque about the hinges is:",o:["40 N·m","62.5 N·m","20 N·m","4 N·m"],a:0,f:"τ = rF = 0.8 × 50 = 40 N·m",e:""},
+// ---------- CH 1 ----------
+{c:1,src:"s",q:"A car is traveling at 20 m/s. Its speed is equivalent to:",o:["72 km/h","23 km/h","56 km/h","97 km/h"],a:0,f:"20 × 3.6 = 72 km/h",e:"m/s → km/h اضرب في 3.6"},
+{c:1,src:"s",q:"A cube has an edge of 47.5 mm. Its volume is:",o:["1.072 × 10⁻⁴ m³","43 m³","0.473 m³","47.3 m³"],a:0,f:"(0.0475)³ = 1.072 × 10⁻⁴ m³",e:"حوّل لـ m أولاً ثم كعّب."},
+{c:1,src:"s",q:"A train moves at 65 mi/h. Its speed in SI units is about: (1 mile = 1610 m)",o:["29 m/s","24 m/s","32 m/s","37 m/s"],a:0,f:"65 × 1610/3600 = 29.1 m/s",e:""},
+{c:1,src:"s",q:"Which of the following quantities is NOT a vector?",o:["Mass","Velocity","Acceleration","Force"],a:0,e:"الكتلة كمية قياسية."},
+{c:1,src:"s",q:"The components of vector A are Ax = 5.5 m and Ay = −5.3 m. The magnitude of A is:",o:["7.6 m","6.1 m","6.9 m","8.4 m"],a:0,f:"A = √(5.5² + 5.3²) = 7.6 m",e:""},
+{c:1,src:"s",q:"Which of the following is a basic (fundamental) SI quantity?",o:["Electric current","Force","Velocity","Density"],a:0,e:"الأساسية: الطول، الكتلة، الزمن، درجة الحرارة، التيار، شدة الإضاءة."},
+{c:1,src:"s",q:"The prefix 'micro' (µ) represents:",o:["10⁻⁶","10⁻³","10⁻⁹","10⁶"],a:0,e:"m=10⁻³، µ=10⁻⁶، n=10⁻⁹، p=10⁻¹²"},
+{c:1,src:"x",q:"If A = 3î + 4ĵ and B = î − 2ĵ, then A · B equals:",o:["−5","11","5","−11"],a:0,f:"3(1) + 4(−2) = −5",e:""},
+// ---------- CH 2 ----------
+{c:2,src:"s",q:"A bicycle travels 12 km in 90 min. Its average speed is:",o:["8 km/h","18 km/h","0.13 km/h","6 km/h"],a:0,f:"12 km / 1.5 h = 8 km/h",e:""},
+{c:2,src:"s",q:"The position of a particle is x = 4 + 7t − t² (m). Its velocity at t = 3 s is:",o:["1 m/s","−1 m/s","7 m/s","13 m/s"],a:0,f:"v = 7 − 2t = 1 m/s",e:""},
+{c:2,src:"s",q:"A car uniformly changes its speed from 20 m/s to 5 m/s in 5 s. Its average acceleration is:",o:["−3 m/s²","3 m/s²","−5 m/s²","4 m/s²"],a:0,f:"a = (5 − 20)/5 = −3 m/s²",e:""},
+{c:2,src:"s",q:"A particle starts at 15 m/s and moves 20 m in 2 s with constant acceleration. Its final velocity is:",o:["5 m/s","10 m/s","25 m/s","zero"],a:0,f:"x = ½(v₀ + v)t ⇒ 20 = ½(15 + v)(2) ⇒ v = 5 m/s",e:""},
+{c:2,src:"s",q:"A train changes its velocity from 70 km/h to 20 km/h in 6 s. The distance it covered is:",o:["75 m","270 m","150 m","45 m"],a:0,f:"v_avg = 45 km/h = 12.5 m/s ⇒ x = 12.5 × 6 = 75 m",e:""},
+{c:2,src:"s",q:"A ball is thrown vertically upward at 12 m/s. It reaches its maximum height in:",o:["1.22 s","0.82 s","2.45 s","12 s"],a:0,f:"t = v₀/g = 12/9.8 = 1.22 s",e:""},
+{c:2,src:"s",q:"A stone is dropped from a height h. It reaches 10 m above the ground after 2 s. The height h is:",o:["29.6 m","19.6 m","39.6 m","9.6 m"],a:0,f:"fall = ½(9.8)(4) = 19.6 m ⇒ h = 19.6 + 10 = 29.6 m",e:""},
+{c:2,src:"s",q:"A car moves along the x-axis with constant speed. Its acceleration is:",o:["zero","increasing","decreasing","constant and nonzero"],a:0,e:""},
+// ---------- CH 3 ----------
+{c:3,src:"s",q:"A particle moves in the xy plane with x = 2t and y = t² − 1 (m). Its velocity at t = 1 s is:",o:["2î + 2ĵ m/s","2î + ĵ m/s","2î m/s","î + 2ĵ m/s"],a:0,f:"vx = 2, vy = 2t = 2",e:""},
+{c:3,src:"s",q:"At t = 0 a car has v = 2î + ĵ (m/s) and constant a = 2ĵ (m/s²). Its velocity at t = 2 s is:",o:["2î + 5ĵ m/s","4î + 5ĵ m/s","2î + 3ĵ m/s","6î + ĵ m/s"],a:0,f:"v = v₀ + at = 2î + (1 + 4)ĵ",e:""},
+{c:3,src:"s",q:"A ball is kicked at 40° above the horizontal at 14.0 m/s. The time to reach the highest point is:",o:["0.92 s","1.10 s","1.84 s","0.65 s"],a:0,f:"t = v₀sinθ/g = 14 sin40/9.8 = 0.92 s",e:""},
+{c:3,src:"s",q:"A ball is kicked at 40° above the horizontal at 14.0 m/s. The maximum height is:",o:["4.13 m","10 m","5.85 m","8.26 m"],a:0,f:"H = (v₀sinθ)²/2g = 9.0²/19.6 = 4.13 m",e:""},
+{c:3,src:"s",q:"A ball is kicked at 40° above the horizontal at 14.0 m/s. Its horizontal range is:",o:["19.7 m","20 m","10.0 m","15.4 m"],a:0,f:"R = v₀² sin2θ / g = 196 sin80/9.8 = 19.7 m",e:""},
+{c:3,src:"s",q:"A projectile is launched to achieve a maximum range of 140 m. Its launch speed must be:",o:["37 m/s","26 m/s","52 m/s","1372 m/s"],a:0,f:"R_max = v₀²/g (θ = 45°) ⇒ v₀ = √(140 × 9.8) = 37 m/s",e:""},
+{c:3,src:"s",q:"A stone is thrown horizontally from the top of a tall building. Its path is:",o:["parabolic","circular","a straight line","two straight lines"],a:0,e:""},
+{c:3,src:"s",q:"In uniform circular motion, the velocity and acceleration vectors are:",o:["perpendicular","parallel","differ by 45°","differ by 135°"],a:0,e:"السرعة مماسية والتسارع نحو المركز."},
+{c:3,src:"s",q:"A car rounds a 20 m radius curve at 10 m/s. The magnitude of its acceleration is:",o:["5 m/s²","2 m/s²","0.5 m/s²","zero"],a:0,f:"a = v²/R = 100/20 = 5 m/s²",e:""},
+// ---------- CH 4 ----------
+{c:4,src:"s",q:"An elevator is lifted at constant speed by a cable (no friction, no air resistance). The upward force exerted by the cable is:",o:["equal to the force of gravity","greater than the force of gravity","less than the force of gravity","depends on the speed"],a:0,e:"سرعة ثابتة ⇐ اتزان ⇐ ΣF = 0 (القانون الأول)."},
+{c:4,src:"s",q:"A ball sits at rest on a horizontal table. The normal force equals the weight because of:",o:["Newton's first law","Newton's third law","the table being perfectly rigid","Newton's law of gravitation"],a:0,e:"القوتان على نفس الجسم ⇐ ليستا زوج فعل/رد فعل. التساوي سببه الاتزان (القانون الأول)."},
+{c:4,src:"s",q:"A woman pulls a 6 kg crate connected to a 4 kg crate by a light rope. Compared to the 6 kg crate, the 4 kg crate:",o:["is subjected to a smaller net force and has the same acceleration","is subjected to the same net force and has the same acceleration","is subjected to the same net force and has a smaller acceleration","is subjected to a smaller net force and has a smaller acceleration"],a:0,e:"يتحركان معاً بنفس التسارع، و F_net = ma أصغر للكتلة الأصغر."},
+{c:4,src:"s",q:"A light crate A and a heavy crate B are side by side; you push A, and both accelerate. The force A exerts on B is:",o:["equal in magnitude to the force B exerts on A","greater than the force B exerts on A","less than the force B exerts on A","dependent on friction"],a:0,e:"القانون الثالث دائماً."},
+{c:4,src:"s",q:"The SI unit of force, the newton, equals:",o:["kg·m/s²","kg·m/s","kg·m²/s²","g·cm/s²"],a:0,e:""},
+{c:4,src:"s",q:"The weight of an object:",o:["depends on the local value of g","is the same everywhere","equals its mass","is measured in kg"],a:0,e:"w = mg، والكتلة ثابتة لكن g تتغير مع الارتفاع والكوكب."},
+{c:4,src:"x",q:"A net force of 12 N acts on a 3 kg object. Its acceleration is:",o:["4 m/s²","36 m/s²","0.25 m/s²","9 m/s²"],a:0,f:"a = F/m = 4 m/s²",e:""},
+// ---------- CH 5 ----------
+{c:5,src:"s",q:"M = 2.5 kg is on a horizontal frictionless surface, connected over a pulley to a hanging m = 1.5 kg. The acceleration of the blocks is:",o:["3.68 m/s²","5.88 m/s²","9.8 m/s²","zero"],a:0,f:"a = mg/(M + m) = 1.5(9.8)/4 = 3.68 m/s²",e:""},
+{c:5,src:"s",q:"Two blocks m₁ = 2 kg and m₂ = 3 kg hang over a pulley (Atwood machine). The acceleration is:",o:["1.96 m/s²","9.8 m/s²","3.92 m/s²","zero"],a:0,f:"a = (m₂ − m₁)g/(m₁ + m₂) = 9.8/5 = 1.96 m/s²",e:""},
+{c:5,src:"s",q:"A 1000 kg elevator moves up with acceleration 3 m/s². The tension in the cable is:",o:["12800 N","9800 N","6800 N","3000 N"],a:0,f:"T = m(g + a) = 1000(12.8) = 12800 N",e:""},
+{c:5,src:"s",q:"A passenger is in an elevator in free fall (a = −g). The scale reads:",o:["zero","mg","2mg","mg/2"],a:0,e:"n = m(g + a_y) = 0 ⇐ انعدام الوزن الظاهري."},
+{c:5,src:"s",q:"The maximum static friction force is given by:",o:["f_s,max = µs·n","f_s = µk·n","f_s = µs·mg always regardless of surface","f_s = n/µs"],a:0,e:"f_s ≤ µs n ، و f_k = µk n ، وعادة µk < µs."},
+{c:5,src:"s",q:"A ball on a string moves in a horizontal circle. If the string breaks, the ball moves:",o:["in a straight line tangent to the circle","radially outward","in a spiral","toward the center"],a:0,e:"لا توجد قوة ⇐ القانون الأول. ولا يوجد شيء اسمه قوة طرد مركزي."},
+{c:5,src:"x",q:"A 10 kg box rests on a floor with µs = 0.4. The minimum horizontal force to start it moving is:",o:["39.2 N","4 N","98 N","24.5 N"],a:0,f:"F = µs mg = 0.4(10)(9.8) = 39.2 N",e:""},
+// ---------- CH 6 ----------
+{c:6,src:"s",q:"A particle moves 10 m in the +x direction while acted upon by F = (4î + 4k̂) N. The work done by this force is:",o:["40 J","80 J","56.6 J","zero"],a:0,f:"W = F · s = 4(10) + 0 = 40 J",e:"المركبة k̂ عمودية على الإزاحة ⇐ لا شغل."},
+{c:6,src:"s",q:"A box slides up an incline. The work done by the normal force on the box is:",o:["zero","positive","negative","mgh"],a:0,e:"القوة العمودية ⊥ الإزاحة ⇐ cos90 = 0."},
+{c:6,src:"s",q:"A 2 kg particle has kinetic energy 10 J. Its speed is:",o:["3.16 m/s","10 m/s","5 m/s","2.24 m/s"],a:0,f:"v = √(2K/m) = √10 = 3.16 m/s",e:""},
+{c:6,src:"s",q:"Two iceboats (masses m and 2m) start from rest and the wind exerts the same constant force on both over the same distance. Which crosses the finish line with more kinetic energy?",o:["They both have the same kinetic energy","The iceboat of mass m (twice as much)","The iceboat of mass 2m (twice as much)","The iceboat of mass m (four times as much)"],a:0,e:"W = Fd نفس الشيء ⇐ ΔK متساوية (نظرية الشغل-الطاقة)."},
+{c:6,src:"s",q:"A 4 kg cart starts up an incline at 3 m/s and comes to rest 2 m up. The total work done on it is:",o:["−18 J","18 J","−36 J","−78.4 J"],a:0,f:"W_net = ΔK = 0 − ½(4)(9) = −18 J",e:""},
+{c:6,src:"s",q:"A 102 kg man climbs stairs of 5 m height at constant speed. The work done by the man is about:",o:["5000 J","510 J","4900 N","−5000 J"],a:0,f:"W = mgh = 102 × 9.8 × 5 ≈ 5000 J",e:""},
+{c:6,src:"s",q:"If a spring's restoring force is 15 N at x = 0.5 m, the work done in stretching it 0.5 m is:",o:["3.75 J","7.5 J","15 J","1.875 J"],a:0,f:"k = 30 N/m ⇒ W = ½kx² = ½(30)(0.25) = 3.75 J",e:""},
+{c:6,src:"s",q:"If 32 J of work is done in 4 s, the power is:",o:["8 W","128 W","0.125 W","36 W"],a:0,f:"P = W/t = 8 W",e:""},
+{c:6,src:"s",q:"A box is pushed 3 m across the floor in 12 s by a horizontal 200 N force. The power is:",o:["50 W","600 W","800 W","200 W"],a:0,f:"P = Fd/t = 600/12 = 50 W",e:""},
+{c:6,src:"s",q:"The kinetic energy of a particle:",o:["can never be negative","can be negative if velocity is negative","depends on direction of motion","is a vector"],a:0,e:""},
+];
+
+/* ============ LEAKS (تسريبات) — correct option first, shuffled at runtime ============ */
+const LK=(c,n,q,o,f,e)=>({c,src:"l",n,q,o,a:0,f:f||"",e:e||""});
+const LEAK=[
+// CH1
+LK(1,1,"Which one of the following quantities is a scalar quantity?",["Temperature","Force","Velocity","Acceleration"]),
+LK(1,2,"Vector quantities are specified by a number with a unit and direction.",["True","False"]),
+LK(1,3,"(Meter – Kilogram – Second) are units of:",["Metric system","French system","British system","No one is correct"],"","mks = النظام المتري، cgs = الفرنسي، foot-slug-pound = البريطاني"),
+LK(1,4,"The SI units of the basic quantities (Length, Mass, Time) are:",["m, kg, s","km, kg, s","m, g, s","km, kg, h"]),
+LK(1,5,"Which of the following quantities is NOT a basic quantity?",["Speed","Mass","Length","Time"]),
+LK(1,6,"Which of the following units is a derived unit?",["m/s","kg","m","min"]),
+LK(1,7,"Which of the following is a basic unit in the SI system?",["kg","m/s","N","kg/m³"]),
+LK(1,8,"The length, height, and width of a rectangular block are 2 cm, 6 cm, and 5 cm. The volume of the block is:",["0.6 × 10⁻⁴ m³","0.4 × 10⁻⁴ m³","1.5 × 10⁻⁴ m³","2.8 × 10⁻⁴ m³"],"V = 2×6×5 = 60 cm³ = 60 × 10⁻⁶ m³ = 0.6 × 10⁻⁴ m³","1 cm³ = 10⁻⁶ m³"),
+LK(1,9,"A car travels at 20 m/s. The speed of this car is equivalent to:",["72 km/h","23 km/h","56 km/h","97 km/h"],"20 × 3.6 = 72 km/h"),
+LK(1,10,"A plane flies at 559 mile per hour. The speed in SI units is: (1 mile = 1610 m)",["250 m/s","223.6 m/s","201.3 m/s","214 m/s"],"559 × 1610 / 3600 = 250 m/s"),
+LK(1,11,"A train moves at 45 mile per hour. The speed in SI units is: (1 mile = 1610 m)",["20 m/s","24 m/s","30 m/s","37 m/s"],"45 × 1610 / 3600 = 20.1 m/s"),
+LK(1,12,"A bicycle travels 12 km in 90 min. Its average speed is:",["8 km/h","18 km/h","28 km/h","48 km/h"],"12 / 1.5 = 8 km/h"),
+LK(1,14,"The components of vector A are Ax = 5.5 m and Ay = −5.3 m. The magnitude of A is:",["7.6 m","6.1 m","6.9 m","8.4 m"],"√(5.5² + 5.3²) = 7.6 m"),
+LK(1,15,"Vector A makes angle θ with the positive x-axis (θ measured from the x-axis). The horizontal component of A is:",["A cosθ","A sinθ","A tanθ","No one is correct"],"Ax = A cosθ","الزاوية من محور x ⇐ الأفقية cos والرأسية sin"),
+LK(1,16,"Vector A makes angle θ with the positive x-axis. The vertical component of A is:",["A sinθ","A cosθ","A tanθ","Ax + Ay"],"Ay = A sinθ"),
+LK(1,17,"The components of vector B are Bx = −3 m and By = 4 m. The magnitude of B is:",["5.0 m","2.5 m","10.0 m","7.8 m"],"√(9 + 16) = 5 m"),
+LK(1,19,"In the figure, C = 6 m along the +y axis and B = 4 m along the −x axis. If A + B − C = 2î, then A in unit-vector notation is:",["6î + 6ĵ","4î + 2ĵ","9î + 4ĵ","−6ĵ"],"A = 2î − B + C = 2î − (−4î) + 6ĵ = 6î + 6ĵ"),
+LK(1,20,"The result of (î × ĵ) · ĵ is:",["zero","î","ĵ","k̂"],"î × ĵ = k̂ ،  k̂ · ĵ = 0"),
+LK(1,21,"The result of î · ĵ is:",["zero","1","î","ĵ"],"","متجهات وحدة متعامدة ⇐ الضرب النقطي صفر"),
+LK(1,22,"The result of î × ĵ is:",["k̂","−î","zero","1"]),
+LK(1,23,"The result of î × k̂ is:",["−ĵ","zero","ĵ","î"],"k̂ × î = ĵ  ⇒  î × k̂ = −ĵ"),
+LK(1,24,"Vectors A and B have magnitudes 5 and 4. The magnitude of their cross product is 17.32. The angle between them is:",["60°","180°","90°","45°"],"sinθ = 17.32/(5×4) = 0.866 ⇒ θ = 60°"),
+LK(1,25,"Given A = î + 2ĵ + 3k̂ and B = 2î − 3ĵ + 4k̂, then A · B is:",["8","40","3î + 4ĵ − 5k̂","î + ĵ − 5k̂"],"2 − 6 + 12 = 8","النتيجة عدد (قياسية) وليس متجه"),
+LK(1,26,"Given A = 2î − 3ĵ + k̂ and B = î + 2ĵ + 3k̂, then A · B is:",["−1","11","4","−14"],"2 − 6 + 3 = −1"),
+LK(1,126,"Given D = 6î + 3ĵ − 2k̂ and E = 4î − 3ĵ + 6k̂, the magnitude of 2D − E is:",["15.6","10","16.9","20"],"2D − E = 8î + 9ĵ − 10k̂\n|2D − E| = √(64 + 81 + 100) = √245 = 15.6"),
+LK(1,127,"The density of a substance is 5 g/cm³. In kg/m³ it is:",["5000 kg/m³","25 × 10⁶ kg/m³","2.5 × 10⁻⁶ kg/m³","2.5 × 10⁶ kg/m³"],"5 × 10⁻³ kg / 10⁻⁶ m³ = 5000 kg/m³","g/cm³ × 1000 = kg/m³"),
+LK(1,128,"Given A = 2î + 2ĵ + 3k̂, the angle between A and the negative y-axis is:",["119°","61°","74.5°","50°"],"|A| = √17 = 4.12\ncosθ = A·(−ĵ)/|A| = −2/4.12 = −0.485 ⇒ θ = 119°","الفخ: 61° هي الزاوية مع +y"),
+LK(1,129,"Given A = 2î + 2ĵ + 5k̂ and B = 2î − ĵ + 4k̂, then A × B is:",["13î + 2ĵ − 6k̂","13î + 12ĵ + 5k̂","25î + 2ĵ + 5k̂","î − 2ĵ + 3k̂"],"x: (2)(4) − (5)(−1) = 13\ny: (5)(2) − (2)(4) = 2\nz: (2)(−1) − (2)(2) = −6"),
+LK(1,130,"The result of (î × ĵ) · k̂ is:",["1","ĵ","î","zero"],"k̂ · k̂ = 1"),
+LK(1,131,"A has magnitude 8 along +x. B has magnitude 5 in the xy-plane at 20° above +x. C = A × B is:",["13.7 k̂","zero","−13.7 k̂","12 î"],"|C| = 8 × 5 × sin20° = 13.7\nاتجاهه +k̂ (من x إلى y بقاعدة اليد اليمنى)"),
+LK(1,132,"A has Ax = 4, Ay = 3. B has Bx = −2, By = 1. The components of A + B are:",["(2 , 4)","(6 , 2)","(2 , 2)","(8 , 4)"]),
+LK(1,185,"One of the following units is NOT a basic unit:",["m/s","kg","m","second"]),
+LK(1,186,"Which of the following quantities is not a vector quantity?",["Mass","Velocity","Acceleration","Force"]),
+LK(1,187,"If two nonzero vectors point in the same direction, their dot product must be zero.",["False","True"],"","نفس الاتجاه ⇐ A·B = AB (أكبر قيمة). الصفر للمتعامدين."),
+LK(1,188,"If the dot product of two nonzero vectors is zero, the vectors must be:",["Perpendicular to each other","Unit vectors","Pointing in the same direction","In opposite directions"]),
+LK(1,189,"The result of î × î is:",["zero","k̂","î","ĵ"]),
+// CH2
+LK(2,32,"x = 4 + 10t − t² (x in m, t in s). The velocity at t = 2 s is:",["6 m/s","2 m/s","1 m/s","3 m/s"],"v = 10 − 2t = 6 m/s"),
+LK(2,35,"Acceleration is:",["A derived and vector quantity","A basic and vector quantity","A derived and scalar quantity","A basic and scalar quantity"]),
+LK(2,36,"m/s² is the unit of:",["Acceleration","Weight","Time","Force"]),
+LK(2,37,"A ball is thrown vertically upward. Its velocity at its maximum height is:",["0 m/s","9.8 m/s upward","9.8 m/s downward","No one is correct"],"","السرعة صفر لكن التسارع ما زال g لتحت"),
+LK(2,38,"A ball is thrown vertically upward at 12 m/s. The magnitude of its acceleration is:",["9.8 m/s²","12.0 m/s²","1.2 m/s²","4.9 m/s²"]),
+LK(2,40,"A car accelerates from 10 m/s to 20 m/s in 4 s. Its average acceleration is:",["2.5 m/s²","10 m/s²","2 m/s²","5 m/s²"],"(20 − 10)/4 = 2.5 m/s²"),
+LK(2,42,"A particle starts at 14 m/s and travels 30 m in 2 s (constant acceleration). Its final velocity is:",["16 m/s","12 m/s","14 m/s","18 m/s"],"x = ½(v₀ + v)t ⇒ 30 = ½(14 + v)(2) ⇒ v = 16 m/s"),
+LK(2,43,"The velocity of a train is v(t) = 98 − 3t (m/s). Its acceleration is:",["−3 m/s²","98 m/s²","0.3 m/s²","2 m/s²"],"a = dv/dt = −3"),
+LK(2,44,"A car takes 10 s to accelerate from 0 to 50 m/s with constant acceleration. The acceleration is:",["5 m/s²","2 m/s²","15 m/s²","9 m/s²"]),
+LK(2,133,"A ball is thrown vertically upward at 13.72 m/s. It reaches its maximum height in:",["1.40 s","2.30 s","2.00 s","1.8 s"],"t = 13.72/9.8 = 1.40 s"),
+LK(2,134,"A block released from rest slides down a frictionless incline. After 6.8 m its speed is 3.2 m/s. Its speed 3.4 m from the top is:",["2.26 m/s","9.62 m/s","2.69 m/s","4.31 m/s"],"v² = 2ax ⇒ v ∝ √x\nv = 3.2/√2 = 2.26 m/s"),
+LK(2,135,"A stone is dropped from a height of 80 m. How long does it take to reach the ground? (g = 10 m/s²)",["4 s","5 s","2 s","3 s"],"80 = ½(10)t² ⇒ t = 4 s"),
+LK(2,136,"A car's position changes from x₁ = 20 m to x₂ = 100 m from t = 2 s to t = 4 s. Its average velocity is:",["40 m/s","20 m/s","10 m/s","30 m/s"],"80/2 = 40 m/s"),
+LK(2,137,"A car starting from rest travels 20 m in 4 s with constant acceleration. Its acceleration is:",["2.5 m/s²","0.4 m/s²","1.3 m/s²","4.9 m/s²"],"20 = ½a(16) ⇒ a = 2.5"),
+LK(2,138,"A stone is dropped from rest from a height of 10 m. Its speed just before hitting the ground is:",["14 m/s","12 m/s","10 m/s","20 m/s"],"√(2·9.8·10) = 14 m/s"),
+LK(2,139,"The velocity of a particle is v = 6 + 2t − 4t³. The acceleration at t = 1 s is:",["−10 m/s²","10 m/s²","5 m/s²","−8 m/s²"],"a = 2 − 12t² = −10 m/s²"),
+LK(2,140,"A particle's velocity changes from 10 m/s to 20 m/s while covering 180 m (constant acceleration). The time is:",["12 s","1.8 s","9 s","10 s"],"v_avg = 15 ⇒ t = 180/15 = 12 s"),
+LK(2,190,"In linear motion, if the velocity is constant:",["The acceleration = zero","The acceleration ≠ zero","The acceleration is directed to the center","No one is correct"]),
+LK(2,191,"Speed is:",["A derived and scalar quantity","A basic and vector quantity","A basic and scalar quantity","A derived and vector quantity"],"","السرعة velocity متجهة، أما speed فقياسية"),
+LK(2,192,"A particle moves in the +x direction with increasing speed. Its velocity and acceleration are:",["both positive","velocity negative, acceleration positive","velocity positive, acceleration negative","velocity positive, acceleration zero"]),
+LK(2,193,"A ball is thrown directly upward (no air resistance). Which statement is correct?",["The acceleration is downward during the entire time the ball is in the air","The acceleration is downward going up and down going down, but zero at the highest point","The acceleration is downward going up and upward going down","The acceleration is upward going up and downward going down"]),
+LK(2,194,"A car moves along the x-axis with constant speed. Its acceleration is:",["Zero","9.8 m/s²","Decreasing","Increasing"]),
+// CH3
+LK(3,29,"A particle moves from r₁ = 2î + 5ĵ + 8k̂ to r₂ = 12î + 10ĵ + 8k̂. The displacement is:",["10î + 5ĵ","10î − 3ĵ","4î + 6ĵ","5ĵ"],"Δr = r₂ − r₁"),
+LK(3,30,"A particle moves from r₁ = 2î + 3ĵ + 2k̂ to r₂ = 5î + 4ĵ + 4k̂. The displacement is:",["3î + ĵ + 2k̂","4î + ĵ + 4k̂","2î + ĵ + 2k̂","3î + 2ĵ + 2k̂"]),
+LK(3,31,"A particle moves from r₁ = î + 9k̂ to r₂ = 5î + 5ĵ + 6k̂. The displacement is:",["4î + 5ĵ − 3k̂","−4î − 5ĵ + 3k̂","6î + 5ĵ + 15k̂","2î + ĵ + 4k̂"],"(5−1)î + (5−0)ĵ + (6−9)k̂"),
+LK(3,33,"The position vector of a particle is r = (3t)î + (3t²)ĵ. Its velocity at t = 1 s is:",["3î + 6ĵ m/s","î + 6ĵ m/s","î + 12ĵ m/s","3î + 4ĵ m/s"],"v = 3î + 6tĵ"),
+LK(3,39,"A stone thrown horizontally from the top of a tall building follows a parabolic path.",["True","False"]),
+LK(3,45,"The velocity and acceleration of a body in uniform circular motion are:",["Perpendicular","Parallel","Differed by 45°","Differed by 135°"]),
+LK(3,47,"A projectile is launched to achieve a maximum horizontal range of 60 m. Its initial speed must be:",["24.2 m/s","29.8 m/s","34.29 m/s","39.2 m/s"],"R_max = v₀²/g ⇒ v₀ = √(60 × 9.8) = 24.2 m/s"),
+LK(3,48,"A toy car runs on a horizontal table at 3 m/s. The angle it makes with the horizontal when it leaves the table is:",["zero","45°","60°","90°"]),
+LK(3,49,"A projectile launched from ground level at 10 m/s at 30° above the horizontal has its maximum range.",["False","True"],"","أقصى مدى عند 45°"),
+LK(3,50,"A projectile launched from ground level at 15 m/s at 45° above the horizontal has its maximum range.",["True","False"]),
+LK(3,73,"A car rounds a 10 m radius curve at 6 m/s. Its centripetal acceleration is:",["3.6 m/s²","1.6 m/s²","4.9 m/s²","2.5 m/s²"],"a = 36/10 = 3.6 m/s²"),
+LK(3,141,"A projectile is launched at 25 m/s at 40° above the horizontal. The maximum height is:",["13.2 m","7 m","5.7 m","2.9 m"],"H = (25 sin40)²/(2·9.8) = 16.07²/19.6 = 13.2 m"),
+LK(3,142,"At what projection angle will the range of a projectile equal its maximum height?",["76°","86°","67°","57°"],"v₀²(2sinθcosθ)/g = v₀²sin²θ/2g\n⇒ tanθ = 4 ⇒ θ = 76°"),
+LK(3,143,"A projectile is launched from level ground at 25 m/s at 37°. Its horizontal range is:",["61.3 m","31.3 m","20 m","40 m"],"R = 625 sin74°/9.8 = 61.3 m"),
+// CH4
+LK(4,52,"\"For every action there is an opposite but equal reaction\" is Newton's:",["3rd law","1st law","2nd law","No one is correct"]),
+LK(4,54,"Newton's second law is given by:",["F_net = ma","w = mg","N = −mg","p = mv"]),
+LK(4,55,"Three forces act on a particle that moves with constant velocity. If F₁ = 3î N and F₂ = −4ĵ N, then F₃ is:",["−3î + 4ĵ N","−3î − 4ĵ N","3î − 4ĵ N","3î + 4ĵ N"],"ΣF = 0 ⇒ F₃ = −(F₁ + F₂)"),
+LK(4,56,"A car travels south at constant speed. The net force on the car is:",["Zero","Less than zero","9.8 N","Greater than zero"]),
+LK(4,57,"A 50 N force and a 30 N force act on an object in opposite directions. Is the object in equilibrium?",["No, because the net force is not zero","Yes, because the forces are balanced","Yes, because smaller forces cancel out larger ones","No, because equilibrium requires three forces"]),
+LK(4,58,"Two forces act on a 4 kg object: 22.0 N north and 19.0 N south. The object will be at rest.",["False","True"],"ΣF = 3 N ≠ 0 ⇒ يتسارع"),
+LK(4,59,"A man has a mass of 70 kg. His weight is:",["686 N","882 N","637 N","833 N"],"70 × 9.8 = 686 N"),
+LK(4,60,"A man has a mass of 80 kg. His weight is:",["784 N","700 N","847 N","637 N"],"80 × 9.8 = 784 N"),
+LK(4,61,"The acceleration of gravity on the moon is 1.67 m/s². A person weighs 85 N on the moon. His mass is:",["51 kg","48 kg","45 kg","57 kg"],"m = 85/1.67 = 51 kg"),
+LK(4,63,"Two forces act on a block: F₁ = 120 N to the left and F₂ = 40 N to the right. What third force puts the block in equilibrium?",["80 N right","100 N right","80 N left","100 N left"],"المحصلة = 80 N لليسار ⇒ القوة الثالثة 80 N لليمين"),
+LK(4,144,"Two forces act on an object: 4 N north and 3 N west. If its acceleration is 2.5 m/s², its mass is:",["2 kg","2.2 kg","10 kg","6 kg"],"F = √(16 + 9) = 5 N ⇒ m = 5/2.5 = 2 kg"),
+LK(4,196,"A ball sits at rest on a horizontal tabletop. Its weight equals the upward force from the table. Why?",["This is a consequence of Newton's first law","This is a consequence of Newton's third law","We assume that the tabletop is perfectly rigid","Two of the above statements are correct"]),
+LK(4,197,"A woman pulls a 6 kg crate connected to a 4 kg crate by a taut light rope. Compared to the 6 kg crate, the 4 kg crate:",["is subjected to a smaller net force and has the same acceleration","is subjected to the same net force and has the same acceleration","is subjected to the same net force and has smaller acceleration","is subjected to a smaller net force and has a smaller acceleration"]),
+LK(4,198,"A light crate A and a heavy crate B are side by side. You push A and both accelerate to the right (friction present). Then:",["Crate A exerts as much force on crate B as B exerts on A","Crate A exerts more force on B than B exerts on A","Crate A exerts less force on B than B exerts on A","The answer depends on the details of the friction force"],"","القانون الثالث دائماً"),
+LK(4,199,"A light crate A and a heavy crate B are side by side on a frictionless surface. If you apply a horizontal force F to crate A:",["None of the above is correct","The acceleration is greater than if B were on the left and A on the right","The acceleration is less than if B were on the left and A on the right","The crates will not move if F is less than their combined weight"],"a = F/(m_A + m_B) مهما كان الترتيب، وبدون احتكاك أي قوة تحركهما"),
+LK(4,200,"A 4 kg box moves with constant velocity. The net force on it is:",["Zero","100 N","25 N","4 N"]),
+LK(4,201,"According to Newton's second law, the force and acceleration are:",["In the same direction","Perpendicular to each other","In opposite directions","Scalar quantities"]),
+LK(4,202,"The SI unit of force is:",["kg·m/s²","kg·m/s","N·s","kg·m²/s²"]),
+LK(4,203,"A ball rests motionless on a flat table; its weight is balanced by the normal force. Why does the ball remain at rest?",["This is a result of Newton's First Law","This is a result of Newton's Second Law","This is a result of Newton's Third Law","Because we assume the table is perfectly rigid"]),
+LK(4,204,"If a body is accelerating, it must have:",["A net external force acting on it","A constant velocity","Zero net force acting on it","A balanced set of forces"]),
+LK(4,205,"The force that pulls falling objects toward Earth is called:",["Gravity","Tension","Normal","Air resistance"]),
+// CH5
+LK(5,64,"Two blocks are connected by a cord over a pulley; m₁ hangs vertically. The forces acting on the hanging mass m₁ are (N: normal, T: tension):",["T and m₁g","T and m₂g","N and m₂g","N and m₁g"]),
+LK(5,66,"Blocks A (5 kg) and B (20 kg) are connected by a cord on a horizontal frictionless surface. A 50 N force pulls B. The tension in the cord is:",["10 N","25 N","20 N","5 N"],"a = 50/25 = 2 m/s²\nT = m_A a = 5 × 2 = 10 N"),
+LK(5,67,"A 1000 kg elevator moves up with acceleration 3 m/s². The tension in the cable is:",["12800 N","9800 N","6800 N","zero"],"T = m(g + a) = 12800 N"),
+LK(5,68,"The force of kinetic friction always acts:",["In the opposite direction of the body's motion","Parallel to the direction of motion","Perpendicular to the direction of motion","No one is correct"]),
+LK(5,69,"A 20 kg box is pulled with a 50 N horizontal force on a rough floor (µk = 0.2). Its acceleration is:",["0.5 m/s²","2.0 m/s²","1.5 m/s²","1.0 m/s²"],"f = 0.2 × 20 × 9.8 = 39.2 N\na = (50 − 39.2)/20 = 0.54 m/s²"),
+LK(5,70,"A particle of weight 60 N is on a rough horizontal surface. A force of 36 N is required to just move it. µs is:",["0.6","1.1","0.5","1.3"],"µs = 36/60 = 0.6"),
+LK(5,71,"The magnitude of the centripetal force is:",["mv²/R","mv/R²","mv/R","2mv/R"]),
+LK(5,72,"A sled moves in a circle on a smooth surface, pulled by a rope. The rope suddenly breaks. The sled will:",["Move in a straight line at constant speed","Move in a bigger circle","Stop moving","Keep turning but slow down"]),
+LK(5,145,"An elevator (total 800 kg) moving downward at 10.0 m/s slows to a stop with constant acceleration over 25.0 m. The cable tension while stopping is:",["9440 N","12300 N","10800 N","5600 N"],"a = v²/2d = 100/50 = 2 m/s² (upward)\nT = m(g + a) = 800 × 11.8 = 9440 N","ينزل ويتباطأ ⇐ التسارع لأعلى"),
+LK(5,146,"Blocks A (75 kg, on a 60° frictionless incline) and B (50 kg, on a 30° frictionless incline) are connected by a cord over a pulley at the top. The acceleration is:",["3.1 m/s²","4 m/s²","5.6 m/s²","2.1 m/s²"],"a = (75g sin60° − 50g sin30°)/125\n= (636.5 − 245)/125 = 3.1 m/s²"),
+LK(5,147,"A 1000 kg car moves in a circle of radius 50 m. If the centripetal force is 980 N, its speed is:",["7 m/s","5 m/s","20 m/s","10 m/s"],"v = √(F R/m) = √(980·50/1000) = 7 m/s"),
+LK(5,148,"A 10 kg block is on an incline at 30° (g = 10 m/s²). The normal force on the block is:",["86.6 N","100 N","50 N","14 N"],"n = mg cos30° = 100 × 0.866 = 86.6 N"),
+LK(5,149,"A 2 kg block is connected by a cord (T = 10 N) to a 5 kg block, which is pulled by force F on a frictionless surface. F equals:",["35 N","20 N","30 N","40 N"],"a = T/2 = 5 m/s²\nF = (2 + 5) × 5 = 35 N"),
+LK(5,150,"A 1000 kg elevator accelerates downward at 3 m/s². The tension in the cable is:",["6800 N","12800 N","3000 N","9800 N"],"T = m(g − a) = 6800 N"),
+LK(5,151,"Two blocks hang over a frictionless pulley: m₁ = 3 kg and m₂ = 5 kg. The acceleration is:",["2.45 m/s²","4.9 m/s²","3.27 m/s²","9.8 m/s²"],"a = (5 − 3)(9.8)/8 = 2.45 m/s²"),
+LK(5,152,"A 15 kg block rests on a horizontal floor while a downward 50 N force pushes on it. The normal force is:",["197 N","100 N","190 N","250 N"],"n = 147 + 50 = 197 N"),
+LK(5,153,"Two blocks hang over a pulley: m₁ = 2 kg and m₂ = 4 kg (a = 3.27 m/s²). The tension on the side of m₁ is:",["26.14 N","19.6 N","25 N","Zero"],"m₁ يتحرك لأعلى: T = m₁(g + a) = 2(13.07) = 26.14 N"),
+LK(5,154,"A 500 kg elevator moves up at constant speed. The tension in the cable is:",["4900 N","Zero","200 N","400 N"]),
+LK(5,155,"M = 7 kg on a horizontal surface (µk = 0.15) is connected over a pulley to a hanging m = 3 kg. The acceleration is:",["1.91 m/s²","2.94 m/s²","1.57 m/s²","3.92 m/s²"],"a = (mg − µk Mg)/(M + m)\n= (29.4 − 10.29)/10 = 1.91 m/s²"),
+LK(5,206,"A sled moves in a circle on frictionless ice, tied by a rope to a post. If the rope breaks, the sled will:",["move in a straight line","keep moving in a circle","move on a curved path, but not a circle","follow a curved path for a while, then a straight line"]),
+LK(5,207,"The friction force on a moving body is proportional to the:",["Normal force on the body","Weight of the body","Force causing the motion","Acceleration of the body"]),
+LK(5,208,"A box on a rough horizontal surface is pushed with an applied force F. Which forces act on the box?",["Applied force, gravity, normal force, and friction","Applied force and friction only","Applied force, gravity, and normal force","Gravity, normal force, and friction"]),
+LK(5,209,"Two blocks hang over a frictionless pulley: m₁ = 4 kg and m₂ = 6 kg. Released from rest, block m₂ moves:",["Downward","Upward","To the right","The system remains at rest"]),
+LK(5,210,"A box slides down a frictionless plane inclined at θ. The gravitational force on the box is directed:",["vertically","parallel to the plane","horizontally","perpendicular to the plane"]),
+LK(5,211,"Two blocks m₁ and m₂ in contact on a frictionless surface are pushed by a horizontal force F. The correct expression is:",["F = (m₁ + m₂)a","F = m₁a","F = m₂a","F = (m₁ + m₂)/a"]),
+LK(5,212,"For static (µs) and kinetic (µk) friction coefficients:",["µs > µk","µs < µk","µs = µk","None of these"]),
+LK(5,213,"Block M on a frictionless table is connected over a pulley to hanging block m. The acceleration is:",["a = mg/(M + m)","a = Mg/(M + m)","a = mg/M","a = (M − m)g/(M + m)"]),
+// CH6
+LK(6,98,"A 5 kg object moves at 10 m/s. Its kinetic energy is:",["250 J","22 J","15.8 J","17 J"],"½ × 5 × 100 = 250 J"),
+LK(6,99,"A 4 kg particle moves at 5 m/s. Its kinetic energy is:",["50.0 J","30.5 J","25.0 J","10.0 J"],"½ × 4 × 25 = 50 J"),
+LK(6,101,"Work is:",["A scalar quantity","A vector quantity","A basic quantity","No one is correct"]),
+LK(6,102,"F = (2î + 4ĵ) N pushes an object 50 cm along the +x axis. The work done is:",["1 N·m","2 N·m","Zero","3 N·m"],"W = Fx·Δx = 2 × 0.5 = 1 J","حوّل cm إلى m"),
+LK(6,103,"F = (2î + 4ĵ) N pushes an object 50 cm along the +y axis. The work done is:",["2 N·m","1 N·m","Zero","3 N·m"],"W = Fy·Δy = 4 × 0.5 = 2 J"),
+LK(6,104,"A particle moves 5 m in +x while F = (6î + 2k̂) N acts. The work done is:",["30 J","15 J","10 J","20 J"],"6 × 5 = 30 J"),
+LK(6,105,"A 5.0 kg box is pushed across the floor at constant velocity by a 12 N force. The work done to push it 10 m is:",["120 J","150 J","75 J","50 J"],"W = 12 × 10 = 120 J"),
+LK(6,106,"F = (5î + 4k̂) N pushes an object 4 m along +x. The work done is:",["20 N·m","16 N·m","zero","36 N·m"]),
+LK(6,107,"A 2 kg box slides up a frictionless ramp from A to B; the applied force is along the ramp. The work done by the normal force is:",["0 J","49 J","110.84 J","98 J"],"","القوة العمودية ⊥ الإزاحة"),
+LK(6,109,"A 5 kg particle has kinetic energy 22.5 J. Its speed is:",["3.0 m/s","1.7 m/s","2.0 m/s","1.0 m/s"],"v = √(2 × 22.5/5) = 3 m/s"),
+LK(6,111,"Kinetic energy is always:",["A positive value (never negative)","A negative value","Either negative or positive","No one correct"]),
+LK(6,113,"A 15 N force compresses a 35 cm spring to 20 cm. The spring constant is:",["100 N/m","10 N/m","50 N/m","1 N/m"],"k = 15/0.15 = 100 N/m"),
+LK(6,114,"A 10 N force compresses a 20 cm spring to 15 cm. The spring constant is:",["200 N/m","50 N/m","100 N/m","150 N/m"],"k = 10/0.05 = 200 N/m"),
+LK(6,115,"A 1.0 N force compresses a 30 cm spring to 20 cm. The spring constant is:",["10.0 N/m","1 N/m","50 N/m","No one is correct"],"k = 1/0.1 = 10 N/m"),
+LK(6,117,"The unit of power, the watt, is dimensionally the same as:",["joule/second","second","joule·meter","joule/meter"]),
+LK(6,118,"A machine does 40 J of work in 5 s. Its power is:",["8 W","40 W","4 W","10 W"]),
+LK(6,119,"The correct formula for power is:",["Power = Work ÷ Time","Power = Force × Distance","Power = Force ÷ Time","Power = Mass × Acceleration"]),
+LK(6,156,"A force compresses a 30 cm spring to 25 cm. If k = 50 N/m, the work done BY the spring is:",["−0.0625 J","0.075 J","0.0625 J","−0.075 J"],"W_spring = −½kx² = −½(50)(0.05)² = −0.0625 J","شغل الزنبرك سالب أثناء الضغط"),
+LK(6,157,"How much work (magnitude) is needed to reduce the speed of a 1000 kg car from 40 m/s to 10 m/s?",["750 kJ","700 kJ","700 J","750 J"],"|ΔK| = ½(1000)(1600 − 100) = 750,000 J"),
+LK(6,158,"A 2 kg object is thrown up at 20 m/s. The work done by gravity from launch to maximum height is:",["−400 J","−200 J","100 J","300 J"],"W_g = ΔK = 0 − ½(2)(400) = −400 J"),
+LK(6,159,"A 50 N force moves a box 4 m along a floor, at 60° to the direction of motion. The work done is:",["100 J","50 J","20 J","150 J"],"50 × 4 × cos60° = 100 J"),
+LK(6,160,"A person holds a 50 N bucket, walks 5 m horizontally, then climbs 5 m of vertical stairs. The work done by the person is:",["250 J","zero","500 J","5000 J"],"الأفقي: صفر (القوة ⊥ الحركة). الرأسي: 50 × 5 = 250 J"),
+LK(6,161,"A 2 kg box is pushed up a 30° incline from A to B, a distance of 2.8 m along the incline. The work done by gravity is:",["−27.44 J","−16.9 J","−54.88 J","−95.05 J"],"h = 2.8 sin30° = 1.4 m\nW_g = −mgh = −2(9.8)(1.4) = −27.44 J"),
+LK(6,215,"The unit of power (watt) is equivalent to:",["joule/second","joule/meter","joule·meter","second"]),
+LK(6,216,"Two iceboats (m and 2m) start from rest; the wind exerts the same constant force on both over the same course. Which crosses the finish line with more KE?",["They both cross with the same kinetic energy","The iceboat of mass m: twice as much KE","The iceboat of mass 2m: twice as much KE","The iceboat of mass m: four times as much KE"],"W = Fd متساوي ⇒ ΔK متساوية"),
+LK(6,217,"If an object has zero kinetic energy, it must be:",["at rest","without mass","moving at constant speed","without potential energy"]),
+LK(6,218,"If an object is rising, the work done by gravity is:",["Negative","Positive","Zero","It depends on several factors"]),
+LK(6,219,"Blocks A and B have the same kinetic energy. A has mass m and speed v. B has mass 4m. The speed of B is:",["v/2","v","2v","v/4"],"½mv² = ½(4m)u² ⇒ u = v/2"),
+LK(6,220,"If the speed of an object doubles, its kinetic energy:",["becomes four times greater","halves","remains the same","doubles"]),
+// CH7
+LK(7,108,"A 2 kg ball falls from a height of 5 m. The gravitational potential energy lost is:",["98 J","9.8 J","68 J","89 J"],"mgh = 2 × 9.8 × 5 = 98 J"),
+LK(7,112,"A stone is thrown straight up at 25 m/s (no air resistance). Its mechanical energy:",["stays the same","increases","decreases","becomes zero"]),
+LK(7,116,"A 25.0 kg skateboarder starts from rest down a frictionless quarter-circle ramp of radius 3.00 m. His speed at the bottom is:",["7.67 m/s","5 m/s","10.3 m/s","zero"],"v = √(2gR) = 7.67 m/s"),
+LK(7,120,"A conservative force is like:",["Spring force","Friction force","Air resistance force","No one is correct"]),
+LK(7,121,"Mechanical energy is conserved when a friction force acts on the system.",["False","True"]),
+LK(7,162,"If k = 50 N/m, what change in the spring's length gives it 100 J of elastic potential energy?",["2 m","0.2 m","5 m","0.5 m"],"100 = ½(50)x² ⇒ x² = 4 ⇒ x = 2 m"),
+LK(7,163,"A 2 kg object is thrown up at 20 m/s. Its maximum height is: (g = 10 m/s²)",["20 m","10 m","15 m","2 m"],"H = v²/2g = 400/20 = 20 m"),
+LK(7,164,"A child starts from rest and slides down a frictionless slide from H = 20 m. The bottom of the slide is h = 5 m above the ground. The child's speed at h is:",["17.1 m/s","11.7 m/s","6.2 m/s","8.5 m/s"],"v = √(2g(H − h)) = √(2·9.8·15) = 17.1 m/s"),
+LK(7,165,"A 0.15 kg block on a spring (k = 4 N/m) is displaced 0.12 m and released from rest (no friction). Its speed at 0.08 m from equilibrium is:",["0.46 m/s","0.2 m/s","0.8 m/s","0.65 m/s"],"v = √[k(A² − x²)/m] = √[4(0.0144 − 0.0064)/0.15] = 0.46 m/s"),
+LK(7,221,"A block slides from rest down a frictionless incline and compresses a spring. While compressing it:",["U_grav is decreasing; U_el is increasing","U_grav and U_el are both increasing","U_grav and U_el are both decreasing","U_grav is increasing; U_el is decreasing"]),
+LK(7,222,"A piece of fruit falls straight down. As it falls, the:",["gravitational force does positive work and the gravitational PE decreases","gravitational force does positive work and the gravitational PE increases","gravitational force does negative work and the gravitational PE increases","gravitational force does negative work and the gravitational PE decreases"]),
+LK(7,223,"A particle moves along x under the force from U(x). It starts at x = a and moves in +x. The graph of U(x) has its lowest point at x = b (points a < b < c < d). Where is the particle's speed greatest?",["x = b","x = a","x = c","x = d"],"","أقل U ⇐ أكبر K"),
+LK(7,224,"Which of the following forces can be described by a potential energy function?",["Gravitational force near Earth's surface","Tension in a string","Normal force","Kinetic friction force"],"","فقط القوى المحافظة لها دالة طاقة وضع"),
+LK(7,225,"Two frictionless ramps (one straight, one curved) have the same heights. A block is released from rest at the top of each. Which arrives at the bottom with greater speed?",["Both arrive with the same speed","The block on the curved track","The block on the straight track","It depends on the shape of the curved track"]),
+// CH8
+LK(8,75,"A 2 kg body moves at 10 m/s. Its momentum is:",["20 kg·m/s","5 kg·m/s","15 kg·m/s","0.2 kg·m/s"]),
+LK(8,76,"Block A (1.00 kg) moves right at 6.00 m/s toward block B (3.00 kg) at rest, on a frictionless surface. The velocity of the center of mass before the collision is:",["1.50 m/s, to the right","6.00 m/s, to the right","3.00 m/s, to the right","Zero"],"v_cm = 6/4 = 1.5 m/s"),
+LK(8,77,"Before: 4 kg at 1.8 m/s and 6 kg at 0.2 m/s (same direction). After: 4 kg at 0.6 m/s and 6 kg at 1.4 m/s. The collision is:",["Not possible","Perfectly elastic","Partially inelastic","Completely inelastic"],"p قبل = 8.4، p بعد = 10.8 ⇒ الزخم غير محفوظ"),
+LK(8,78,"A 50 kg object's speed changes from 13 m/s to 45 m/s. The momentum for each speed is:",["650 & 2250 kg·m/s","730 & 4450 kg·m/s","850 & 3250 kg·m/s","450 & 6550 kg·m/s"]),
+LK(8,79,"In SI, the unit of impulse is:",["kg·m/s","kg·m","kg/s","kg·m/s²"]),
+LK(8,80,"A 30 kg object's speed changes from 10 m/s to 20 m/s. The momentum for the initial speed is:",["300 kg·m/s","900 kg·m/s","200 kg·m/s","600 kg·m/s"]),
+LK(8,81,"Two gliders (0.60 kg at +2.0 m/s, 0.40 kg at −2.0 m/s) stick together when they collide. The type of collision is:",["Completely inelastic","Perfectly elastic"]),
+LK(8,82,"A 3 kg object and a 1 kg object stick together after colliding. This collision is:",["Completely inelastic","Elastic","Perfectly elastic","Static"]),
+LK(8,83,"During a perfectly elastic collision, kinetic energy is conserved.",["True","False"]),
+LK(8,84,"A 0.5 kg object speeds up from 5 m/s to 15 m/s. The change in momentum is:",["5 kg·m/s","2.5 kg·m/s","10 kg·m/s","7.5 kg·m/s"],"0.5 × 10 = 5"),
+LK(8,124,"Two objects, 2 kg at x = 2 and 6 kg at x = 8. Their center of mass lies closer to the heavier (6 kg) mass.",["True","False"],"x_cm = (4 + 48)/8 = 6.5"),
+LK(8,125,"2 kg at (2, 1) and 4 kg at (4, 3). The center of mass is:",["(3.3, 2.3)","(4.0, 3.0)","(3.0, 2.5)","(2.3, 1.3)"],"x = (4 + 16)/6 = 3.33 ،  y = (2 + 12)/6 = 2.33"),
+LK(8,166,"A 0.3 kg football moves left at 15 m/s. After a kick it moves at 20 m/s, 45° upward and to the right. The impulse magnitude is:",["9.7 kg·m/s","5.5 kg·m/s","20.3 kg·m/s","18.5 kg·m/s"],"Jx = 0.3(14.14 + 15) = 8.74\nJy = 0.3(14.14) = 4.24\nJ = √(8.74² + 4.24²) = 9.7 kg·m/s"),
+LK(8,167,"Gliders mA = 0.60 kg (+2.0 m/s) and mB = 0.40 kg (−2.0 m/s) stick together. Their common final velocity is:",["0.4 m/s","0.7 m/s","1.5 m/s","0.9 m/s"],"(1.2 − 0.8)/1.0 = 0.4 m/s"),
+LK(8,168,"A 2.0 kg object (A) at 3.0 m/s collides head-on, perfectly elastically, with a 6.0 kg object (B) at rest. After impact:",["vA = −1.5 m/s, vB = 1.5 m/s","vA = 1.5 m/s, vB = −1.5 m/s","vA = 1.5 m/s, vB = −1.75 m/s","vA = −1.75 m/s, vB = −1.5 m/s"],"vA = (2−6)/8 × 3 = −1.5\nvB = 2(2)/8 × 3 = 1.5"),
+LK(8,169,"A 2 kg ball moving left at 9 m/s hits a wall and moves right at 5 m/s. The impulse on the ball is:",["28 kg·m/s to the right","20 kg·m/s to the left","10 kg·m/s to the right","3 kg·m/s to the right"],"J = 2(5 + 9) = 28 → right"),
+LK(8,170,"Two equal masses move toward each other; the first at speed v. They stick together and move at 0.35v in the first mass's direction. The speed of the second mass before was:",["0.3 v","0.8 v","0.2 v","0.65 v"],"mv − mu = 2m(0.35v) ⇒ u = 0.3v"),
+LK(8,171,"Bodies of 2 kg and 7 kg move (same direction) at 2 m/s and 7 m/s. The total momentum is:",["53 kg·m/s","zero","50 kg·m/s","28 kg·m/s"],"4 + 49 = 53"),
+LK(8,172,"How long must a 100 N net force act to produce an impulse of 200 kg·m/s?",["2 s","0.5 s","1 s","0.25 s"]),
+LK(8,173,"A 0.2 kg ball's velocity changes from 20 m/s toward a wall to 12 m/s away. Contact time is 40 ms. The average force is:",["160 N","107 N","40.0 N","26.7 N"],"0.2 × 32 / 0.04 = 160 N","انتبه: هنا 40 ms وليس 60 ms!"),
+LK(8,226,"Blocks A (1.00 kg) and B (3.00 kg) are pushed apart by a compressed spring from rest (frictionless). Compare K_A and K_B:",["K_A = 3K_B","K_A = K_B","K_A = 4K_B","K_A = 5K_B"]),
+LK(8,227,"On a frictionless floor, an object slides into a spring attached to another stationary mass; afterward both move at the same speed. What is conserved?",["Momentum and mechanical energy","Momentum only","Momentum and kinetic energy","Momentum and potential energy"]),
+LK(8,228,"A baseball thrown vertically upward (no air resistance). As it rises:",["Momentum not conserved, but mechanical energy conserved","Momentum and mechanical energy are conserved","Momentum and kinetic energy are conserved","Kinetic energy conserved, but momentum not conserved"]),
+LK(8,229,"Impulse is defined as:",["a change in momentum","a change in energy","total energy","total momentum"]),
+LK(8,230,"If no external forces act on a system, its total linear momentum:",["Remains constant","Increases over time","Decreases over time","Varies with time"]),
+LK(8,110,"In a completely inelastic collision, the ratio of final to initial kinetic energy (K_f/K_i) is greater than one.",["False","True"],"","الطاقة الحركية تقل ⇒ النسبة أقل من 1"),
+// CH9
+LK(9,85,"A turbine blade of radius 5 cm rotates 60°. The angle in radians is:",["π/3 rad","π/2 rad","π/4 rad","60 rad"]),
+LK(9,86,"A turbine blade of radius 5 cm rotates 60°. The length of the swept arc is:",["5.23 cm","2.74 cm","3.21 cm","10.48 cm"],"s = 5 × π/3 = 5.23 cm"),
+LK(9,87,"A turbine blade of radius 5 cm rotates 30°. The angle in radians is:",["π/6 rad","π/2 rad","π/4 rad","π/3 rad"]),
+LK(9,89,"A blade (r = 0.5 m) has constant α = 5 rad/s² and initial ω₀ = 9.0 rad/s. Its angular speed at t = 2 s is:",["19 rad/s","7 rad/s","29 rad/s","9 rad/s"],"ω = 9 + 5(2) = 19 rad/s"),
+LK(9,90,"The angular position of a 0.15 m flywheel is θ = t² rad. The average angular velocity from t = 1 s to t = 3 s is:",["4 rad/s","8 rad/s","3 rad/s","6 rad/s"],"(9 − 1)/2 = 4 rad/s"),
+LK(9,91,"If a rotating object's angular acceleration and angular velocity are in the same direction:",["The object speeds up","The object slows down","The object rotates at constant speed","The object stops"]),
+LK(9,92,"The angular position of a flywheel is θ = t³ rad. θ at t = 2 s is:",["8 rad","2 rad","4 rad","27 rad"]),
+LK(9,175,"A blade of radius 30 cm rotates at 12 rad/s; its angular speed increases at 20 rad/s². The tangential acceleration is:",["6 m/s²","15 m/s²","10 m/s²","20 m/s²"],"a_tan = rα = 0.3 × 20 = 6 m/s²","الفخ: rω² = 43.2 هي المركزية"),
+LK(9,176,"A blade of radius 40 cm rotates at 8.0 rad/s; its angular speed increases at 25 rad/s². The linear speed is:",["3.2 m/s","12 m/s","6.3 m/s","7.2 m/s"],"v = rω = 0.4 × 8 = 3.2 m/s"),
+LK(9,177,"A blade of radius 80 cm rotates at 10.0 rad/s, increasing at 50.0 rad/s². The centripetal acceleration is:",["80 m/s²","70 m/s²","35 m/s²","10 m/s²"],"rω² = 0.8 × 100 = 80"),
+LK(9,178,"A 0.2 m radius flywheel has θ = 2t³ rad. The distance a rim point moves from t = 3 s to t = 5 s is:",["39 m","42 m","47 m","24 m"],"Δθ = 250 − 54 = 196 rad\ns = 0.2 × 196 = 39.2 m"),
+LK(9,179,"A flywheel has θ = 2t³ rad. The average angular acceleration from t = 3 s to t = 5 s is:",["48 rad/s²","60 rad/s²","12 rad/s²","42 rad/s²"],"ω = 6t²: ω(5) = 150, ω(3) = 54\nα_av = 96/2 = 48 rad/s²"),
+LK(9,180,"A flywheel has θ = 3t³ − 4t² + 8. Its angular acceleration at t = 1.5 s is:",["19 rad/s²","16 rad/s²","12 rad/s²","8 rad/s²"],"α = 18t − 8 = 27 − 8 = 19 rad/s²"),
+// CH10
+LK(10,94,"A 0.5 kg particle rotates about a point at distance 2 m with v = 6t (m/s). Its angular momentum at t = 4 s is:",["24.0 kg·m²/s","36.0 kg·m²/s","9.0 kg·m²/s","18.0 kg·m²/s"],"v = 24 ⇒ L = 0.5 × 24 × 2 = 24"),
+LK(10,95,"A 0.3 kg particle moves at 4 m/s in a circle of radius 0.6 m. Its angular momentum is:",["0.72 kg·m²/s","1.2 kg·m²/s","0.3 kg·m²/s","0.6 kg·m²/s"],"L = mvr = 0.3 × 4 × 0.6 = 0.72"),
+LK(10,96,"The relationship between torque and angular momentum is:",["τ = dL/dt","τ = dv/dt","τ = dF/dt","L = dτ/dt"]),
+LK(10,97,"A 0.25 kg particle rotates at 3 m from a point with v = 6t² (m/s). Its angular momentum at t = 3 s is:",["40.5 kg·m²/s","18.4 kg·m²/s","65.7 kg·m²/s","96.8 kg·m²/s"],"0.25 × 54 × 3 = 40.5"),
+LK(10,122,"A 0.4 m wrench has a 20 N force applied at 60° to the handle (the force pushes down on the handle). The torque is:",["6.9 N·m, into the page","8.2 N·m, into the page","4.6 N·m, out of the page","12 N·m, out of the page"],"τ = 0.4 × 20 × sin60° = 6.93 N·m","الخيار الوحيد بالمقدار الصحيح هو 6.9"),
+LK(10,123,"A plumber stands on the left end of a wrench whose fitting (pivot) is on the right; the handle makes 19° with the horizontal and his weight pushes straight down. The direction of the torque he applies is:",["Out of the page","Into the page"],"الماسورة على اليمين والسباك يقف على الطرف الأيسر: r لليسار و F لتحت\nτz = (−x)(−F) > 0 ⇒ +k̂ (عكس عقارب الساعة)","عكس عقارب الساعة ⇐ خارج الصفحة (مثل حل الكتاب Young 10.1)"),
+LK(10,181,"A 1 kg particle rotates at 3 m from a point with v = 2t² (m/s). The torque of the net force at t = 2 s is:",["24 N·m","36 N·m","63 N·m","18 N·m"],"τ = m r dv/dt = 1 × 3 × 4t = 24 N·m"),
+LK(10,182,"F = (4 N)î + (3 N)ĵ acts at r = (6 m)k̂. The magnitude of the torque about the origin is:",["30 N·m","15 N·m","20 N·m","2.5 N·m"],"r ⊥ F ⇒ τ = 6 × 5 = 30 N·m"),
+LK(10,183,"A particle has r = î + 2ĵ − k̂ and p = −2î − ĵ + k̂. Its angular momentum about the origin is:",["L = î + ĵ + 3k̂","L = −î − ĵ − 3k̂","L = −î + ĵ + 3k̂","L = −î + ĵ − 3k̂"],"Lx = (2)(1) − (−1)(−1) = 1\nLy = (−1)(−2) − (1)(1) = 1\nLz = (1)(−1) − (2)(−2) = 3"),
+LK(10,184,"Four forces of equal magnitude act on a body; F₁ is vertical and acts at the point farthest (horizontally) from O. Which produces the greatest torque about O?",["F₁","F₂","F₃","F₄"],"","أكبر ذراع (المسافة العمودية) ⇐ أكبر عزم"),
+LK(10,231,"Torque is:",["A derived and vector quantity","A basic and vector quantity","A derived and scalar quantity","A basic and scalar quantity"]),
+LK(10,232,"A horizontal disk rotates counterclockwise about the z-axis as seen from above. Its angular momentum vector points:",["Along the positive z-axis","Along the negative z-axis","Tangential to the disk surface","Radially inward toward the axis"]),
+];
+
+/* ============ GENERATORS (random numbers) ============ */
+const GEN={
+7:[
+()=>{const h=r1(R(2,25));const c=Math.sqrt(2*g*h);return{q:`An object is released from rest at a height of ${h} m above the ground. Ignoring air resistance, its speed just before hitting the ground is:`,...num(c,[2*g*h,Math.sqrt(g*h),g*h],"m/s"),f:`v = √(2gh) = √(2·9.8·${h}) = ${fmt(c)} m/s`,e:"حفظ الطاقة: mgh = ½mv²"}},
+()=>{const k=RI(2,40)*10,x=RI(3,25);const c=0.5*k*(x/100)**2;return{q:`A spring with force constant k = ${k} N/m is stretched by ${x} cm from equilibrium. The elastic potential energy stored is:`,...num(c,[k*(x/100)**2,0.5*k*x*x,0.5*k*(x/100)],"J"),f:`U = ½kx² = ½(${k})(${x/100})² = ${fmt(c)} J`,e:"لا تنسَ تحويل cm إلى m!"}},
+()=>{const L=RI(5,40),th=RI(15,50);const c=Math.sqrt(2*g*L*Math.sin(rad(th)));return{q:`A block slides from rest down a frictionless ramp of length ${L} m inclined at ${th}°. Its speed at the bottom is:`,...num(c,[Math.sqrt(2*g*L*Math.cos(rad(th))),Math.sqrt(2*g*L),Math.sqrt(g*L*Math.sin(rad(th)))],"m/s"),f:`h = ${L} sin${th}° = ${fmt(L*Math.sin(rad(th)))} m\nv = √(2gh) = ${fmt(c)} m/s`,e:"الارتفاع = L sinθ"}},
+()=>{const L=r1(R(0.5,3)),th=pick([20,25,30,35,40,45,50,60]);const c=Math.sqrt(2*g*L*(1-Math.cos(rad(th))));return{q:`A pendulum of length ${L} m is released from rest when the string makes ${th}° with the vertical. The speed of the bob at the lowest point is:`,...num(c,[Math.sqrt(2*g*L*Math.cos(rad(th))),Math.sqrt(2*g*L),Math.sqrt(2*g*L*Math.sin(rad(th)))],"m/s"),f:`h = L(1 − cosθ) = ${fmt(L*(1-Math.cos(rad(th))))} m\nv = √(2gh) = ${fmt(c)} m/s`,e:"ارتفاع البندول h = L(1 − cosθ)"}},
+()=>{const m=RI(20,80),Rr=r1(R(1.5,5)),vmax=Math.sqrt(2*g*Rr),v=r1(R(0.5,0.85)*vmax);const W=0.5*m*v*v-m*g*Rr;return{q:`A ${m} kg skier starts from rest at the top of a quarter-circle ramp of radius ${Rr} m. Friction acts, and her speed at the bottom is ${v} m/s. The work done by friction is:`,...num(W,[-W,0.5*m*v*v,-m*g*Rr],"J"),f:`W_f = ½mv² − mgR = ${fmt(0.5*m*v*v)} − ${fmt(m*g*Rr)} = ${fmt(W)} J`,e:"شغل الاحتكاك سالب دائماً = ΔK + ΔU"}},
+()=>{const m=r2(R(0.1,0.5)),k=RI(2,20),A=r2(R(0.08,0.2)),x=r2(A*R(0.2,0.8));const c=Math.sqrt(k*(A*A-x*x)/m);return{q:`A ${m} kg glider on a frictionless air track is attached to a spring (k = ${k} N/m). It is pulled ${A} m from equilibrium and released from rest. Its speed when x = ${x} m is:`,...num(c,[Math.sqrt(k*A*A/m),Math.sqrt(k*x*x/m),Math.sqrt(k*(A-x)**2/m)],"m/s"),f:`v = √[k(A² − x²)/m] = ${fmt(c)} m/s`,e:"½kA² = ½kx² + ½mv²"}},
+()=>{const v0=RI(10,30),h=r1(R(0.2,0.8)*v0*v0/(2*g));const c=Math.sqrt(v0*v0-2*g*h);return{q:`A ball is thrown straight up at ${v0} m/s. Using energy conservation, its speed at a height of ${h} m is:`,...num(c,[Math.sqrt(v0*v0+2*g*h),v0-g*h/v0*2,Math.sqrt(v0*v0-g*h)],"m/s"),f:`v = √(v₀² − 2gh) = ${fmt(c)} m/s`,e:""}},
+()=>{const m=RI(40,90),h=r2(R(0.5,2)),x=RI(3,10);const k=2*m*g*(h+x/100)/((x/100)**2);return{q:`A ${m} kg person drops from rest a distance of ${h} m onto a platform supported by a spring. The platform drops ${x} cm before the person stops. The spring constant is:`,...num(k,[2*m*g*h/((x/100)**2),m*g/(x/100),m*g*(h+x/100)/((x/100)**2)],"N/m"),f:`mg(h + x) = ½kx²\nk = 2mg(h+x)/x² = ${fmt(k)} N/m`,e:"الفخ: نسيان إضافة x للارتفاع."}},
+()=>{const m=RI(2,20),h=RI(2,30);const c=m*g*h;return{q:`A ${m} kg box is raised ${h} m vertically. The gain in its gravitational potential energy is:`,...num(c,[m*h,0.5*m*g*h,m*g],"J"),f:`U = mgh = ${fmt(c)} J`,e:""}},
+()=>{const a=RI(2,9),b=pick([1,2,3]);const c=Math.sqrt(a/(3*b));return{q:`A potential energy function is U(x) = (${a} N)x − (${b} N/m²)x³. The force is zero at x = ± :`,...num(c,[Math.sqrt(a/b),a/(3*b),Math.sqrt(3*a/b)],"m"),f:`F = −dU/dx = −(${a} − ${3*b}x²) = 0 ⇒ x = ±√(${a}/${3*b}) = ±${fmt(c)} m`,e:"F = −dU/dx"}},
+],
+8:[
+()=>{const m=RI(2,80),v=RI(2,40);return{q:`A ${m} kg object moves at ${v} m/s. The magnitude of its momentum is:`,...num(m*v,[0.5*m*v*v,m*v*v,m/v],"kg·m/s"),f:`p = mv = ${m*v} kg·m/s`,e:""}},
+()=>{const m=r2(R(0.1,0.6)),v1=RI(10,35),v2=RI(5,25),t=RI(20,90);const J=m*(v1+v2),F=J/(t/1000);return{q:`A ${m} kg ball moving at ${v1} m/s toward a wall rebounds at ${v2} m/s. The contact time is ${t} ms. The magnitude of the average force on the ball is:`,...num(F,[m*Math.abs(v1-v2)/(t/1000),J/t,m*(v1+v2)*t/1000],"N"),f:`Δp = m(v₁ + v₂) = ${fmt(J)} kg·m/s\nF = Δp/Δt = ${fmt(J)}/${t/1000} = ${fmt(F)} N`,e:"اتجاهان متعاكسان ⇐ اجمع السرعات، وحوّل ms."}},
+()=>{const m1=r1(R(0.2,3)),m2=r1(R(0.2,3)),v1=r1(R(1,5)),v2=r1(R(0.5,4));const v=(m1*v1-m2*v2)/(m1+m2);return{q:`Object A (${m1} kg) moving at ${v1} m/s to the right collides with object B (${m2} kg) moving at ${v2} m/s to the left. They stick together. Their common velocity (positive = right) is:`,...num(v,[(m1*v1+m2*v2)/(m1+m2),(m1*v1-m2*v2)/m1,(v1-v2)/2],"m/s"),f:`v = (m_A v_A + m_B v_B)/(m_A + m_B) = (${m1}·${v1} − ${m2}·${v2})/${r1(m1+m2)} = ${fmt(v)} m/s`,e:"انتبه لإشارة السرعة المعاكسة."}},
+()=>{const mA=RI(1,8),mB=RI(1,8);const c=mA/(mA+mB);return{q:`A ${mA} kg block moving on a frictionless surface collides with a ${mB} kg block at rest and they stick together. The ratio of final to initial kinetic energy K₂/K₁ is:`,...num(c,[mB/(mA+mB),(mA/(mA+mB))**2,1],""),f:`K₂/K₁ = m_A/(m_A + m_B) = ${mA}/${mA+mB} = ${fmt(c)}`,e:""}},
+()=>{const m1=RI(1,5),m2=RI(1,6),v=RI(1,6);if(m1===m2)return GEN[8][4]();const v1=(m1-m2)/(m1+m2)*v,v2=2*m1/(m1+m2)*v;const o=[`v₁ = ${fmt(v1)} m/s, v₂ = ${fmt(v2)} m/s`,`v₁ = ${fmt(-v1)} m/s, v₂ = ${fmt(v2)} m/s`,`v₁ = 0, v₂ = ${fmt(m1*v/m2)} m/s`,`v₁ = ${fmt(v1)} m/s, v₂ = ${fmt(2*m2/(m1+m2)*v)} m/s`];return{q:`A ${m1} kg object moving at ${v} m/s collides head-on, perfectly elastically, with a ${m2} kg object at rest. The velocities after the collision are:`,o:[...new Set(o)].length===4?o:[o[0],o[1],o[2],`v₁ = ${fmt(v)} m/s, v₂ = 0`],a:0,f:`v₁ = (m₁−m₂)/(m₁+m₂)·v = ${fmt(v1)}\nv₂ = 2m₁/(m₁+m₂)·v = ${fmt(v2)}`,e:""}},
+()=>{const L=r1(R(1,4)),m1=r1(R(0.5,3)),m2=r1(R(0.5,5));const x=m2*L/(m1+m2);return{q:`A ${L} m massless rod has a ${m1} kg mass at one end and a ${m2} kg mass at the other. The distance of the center of mass from the ${m1} kg mass is:`,...num(x,[m1*L/(m1+m2),L/2,m2*L/m1],"m"),f:`x_cm = m₂L/(m₁+m₂) = ${fmt(x)} m`,e:"مركز الكتلة أقرب للكتلة الأكبر."}},
+()=>{const mA=RI(1,6),mB=RI(1,6),v=RI(2,10);const c=mA*v/(mA+mB);return{q:`Block A (${mA} kg) moves at ${v} m/s toward block B (${mB} kg), which is at rest, on a frictionless surface. The speed of the center of mass of the system is:`,...num(c,[v/2,mB*v/(mA+mB),v],"m/s"),f:`v_cm = m_A v/(m_A + m_B) = ${fmt(c)} m/s`,e:"ثابتة قبل وبعد التصادم."}},
+()=>{const dp=r1(R(1,8)),t=RI(2,15);const F=dp/(t/1000);return{q:`A ball receives a change in momentum of ${dp} kg·m/s over ${t} ms. The magnitude of the average net force is:`,...num(F,[dp*t,dp/t,dp*t/1000],"N"),f:`F = Δp/Δt = ${dp}/${t/1000} = ${fmt(F)} N`,e:""}},
+()=>{const m=r2(R(1,6)),v=r2(R(2,6)),th=RI(25,60);const c=2*m*v*Math.sin(rad(th));return{q:`A ${m} kg object with speed ${v} m/s strikes a steel plate at ${th}° with the plate surface and rebounds with the same speed and angle. The magnitude of its change in momentum is:`,...num(c,[2*m*v*Math.cos(rad(th)),2*m*v,m*v*Math.sin(rad(th))],"kg·m/s"),f:`Δp = 2mv sinθ = ${fmt(c)} kg·m/s`,e:"فقط المركبة العمودية على السطح تنعكس."}},
+()=>{const M=r2(R(0.8,2)),v=r2(R(0.3,1)),m1=r2(M*R(0.2,0.5)),u1=r2(R(0.5,1.5));const px=M*v,py=m1*u1;const th=deg(Math.atan(py/px));return{q:`A ${M} kg toy bomb slides along +x at ${v} m/s and explodes at the origin into two fragments. Fragment 1 (${m1} kg) moves at ${u1} m/s along −y. The angle of fragment 2's velocity with the x-axis is:`,...num(th,[90-th,deg(Math.atan(px/py))+5,deg(Math.atan(py/(M-m1)/v))],"°"),f:`p₂x = ${fmt(px)}, p₂y = ${fmt(py)}\nθ = tan⁻¹(${fmt(py)}/${fmt(px)}) = ${fmt(th)}°`,e:"حفظ الزخم في كل محور."}},
+],
+9:[
+()=>{const d=pick([30,45,60,90,120,135,150,180,270]);const map={30:"π/6",45:"π/4",60:"π/3",90:"π/2",120:"2π/3",135:"3π/4",150:"5π/6",180:"π",270:"3π/2"};const all=Object.values(map).filter(x=>x!==map[d]);return{q:`An angle of ${d}° expressed in radians is:`,o:[map[d]+" rad",...sh(all).slice(0,3).map(x=>x+" rad")],a:0,f:`${d} × π/180 = ${map[d]}`,e:""}},
+()=>{const r=RI(3,40),d=pick([30,45,60,90,120]);const c=r*rad(d);return{q:`A blade of radius ${r} cm rotates through ${d}°. The arc length swept by its tip is:`,...num(c,[r*d,r*rad(d)/2,rad(d)/r],"cm"),f:`s = rθ = ${r} × ${fmt(rad(d))} = ${fmt(c)} cm`,e:"θ بالراديان."}},
+()=>{const k=RI(1,4),t1=RI(1,3),t2=t1+RI(2,4),r=r2(R(0.1,0.5));const th=t=>k*t**3,w=t=>3*k*t*t;const type=RI(0,3);
+ if(type===0){const c=(th(t2)-th(t1))/(t2-t1);return{q:`The angular position of a flywheel is θ = ${k}t³ rad. The average angular velocity from t = ${t1} s to t = ${t2} s is:`,...num(c,[(w(t2)-w(t1))/(t2-t1),w(t2),th(t2)/t2],"rad/s"),f:`θ(${t2}) = ${th(t2)}, θ(${t1}) = ${th(t1)}\nω_av = ${th(t2)-th(t1)}/${t2-t1} = ${fmt(c)} rad/s`,e:"المتوسط = Δθ/Δt"}}
+ if(type===1){const c=(w(t2)-w(t1))/(t2-t1);return{q:`The angular position of a flywheel is θ = ${k}t³ rad. The average angular acceleration from t = ${t1} s to t = ${t2} s is:`,...num(c,[6*k*t2,(th(t2)-th(t1))/(t2-t1),6*k*t1],"rad/s²"),f:`ω = ${3*k}t²: ω(${t2}) = ${w(t2)}, ω(${t1}) = ${w(t1)}\nα_av = ${w(t2)-w(t1)}/${t2-t1} = ${fmt(c)} rad/s²`,e:"اشتق مرة للحصول على ω ثم Δω/Δt"}}
+ if(type===2){const c=r*(th(t2)-th(t1));return{q:`The angular position of a ${r} m radius flywheel is θ = ${k}t³ rad. The distance a point on the rim moves from t = ${t1} s to t = ${t2} s is:`,...num(c,[r*th(t2),(th(t2)-th(t1))/r,r*(w(t2)-w(t1))],"m"),f:`Δθ = ${th(t2)} − ${th(t1)} = ${th(t2)-th(t1)} rad\ns = rΔθ = ${fmt(c)} m`,e:""}}
+ const c=6*k*t2;return{q:`The angular position of a flywheel is θ = ${k}t³ rad. The instantaneous angular acceleration at t = ${t2} s is:`,...num(c,[3*k*t2*t2,k*t2**3,3*k*t2],"rad/s²"),f:`α = d²θ/dt² = ${6*k}t = ${c} rad/s²`,e:""}},
+()=>{const w0=r1(R(5,30)),a=r1(R(1,6));const c=w0/a;return{q:`A drum rotates at ${w0} rad/s and slows down at a constant rate of ${a} rad/s². The time for it to stop is:`,...num(c,[w0*a,a/w0,w0*w0/(2*a)],"s"),f:`t = ω₀/α = ${fmt(c)} s`,e:""}},
+()=>{const w0=r1(R(0,10)),a=r1(R(1,6)),t=r1(R(1,5));const c=w0*t+0.5*a*t*t;return{q:`A wheel has initial angular velocity ${w0} rad/s and constant angular acceleration ${a} rad/s². The angle it turns through in ${t} s is:`,...num(c,[w0*t+a*t*t,w0+a*t,0.5*a*t*t],"rad"),f:`θ = ω₀t + ½αt² = ${fmt(c)} rad`,e:""}},
+()=>{const r=RI(20,120),w=RI(3,20),al=RI(10,60);const t=RI(0,2);const rr=r/100;
+ if(t===0)return{q:`A blade of radius ${r} cm rotates at ${w} rad/s while its angular speed increases at ${al} rad/s². The linear speed of the tip is:`,...num(rr*w,[r*w,rr*al,rr*w*w],"m/s"),f:`v = rω = ${rr} × ${w} = ${fmt(rr*w)} m/s`,e:""};
+ if(t===1)return{q:`A blade of radius ${r} cm rotates at ${w} rad/s while its angular speed increases at ${al} rad/s². The centripetal acceleration of the tip is:`,...num(rr*w*w,[rr*al,rr*w,r*w*w],"m/s²"),f:`a_rad = rω² = ${rr} × ${w*w} = ${fmt(rr*w*w)} m/s²`,e:"الفخ: rα هي المماسية."};
+ return{q:`A blade of radius ${r} cm rotates at ${w} rad/s while its angular speed increases at ${al} rad/s². The tangential acceleration of the tip is:`,...num(rr*al,[rr*w*w,rr*w,r*al],"m/s²"),f:`a_tan = rα = ${fmt(rr*al)} m/s²`,e:""}},
+()=>{const A=r2(R(2,10)),B=r1(R(0.2,3)),t=r1(R(1,9));const c=-2*B*t;return{q:`A turbine blade rotates with ω(t) = ${A} rad/s − (${B} rad/s³)t². Its angular acceleration at t = ${t} s is:`,...num(c,[-B*t,A-B*t*t,-2*B*t*t],"rad/s²"),f:`α = dω/dt = −${fmt(2*B)}t = ${fmt(c)} rad/s²`,e:""}},
+()=>{const rpm=RI(6,60)*10;const c=rpm*2*Math.PI/60;return{q:`A wheel turns at ${rpm} rev/min. Its angular speed is:`,...num(c,[rpm/60,rpm*2*Math.PI,rpm*Math.PI/60],"rad/s"),f:`ω = ${rpm} × 2π/60 = ${fmt(c)} rad/s`,e:""}},
+()=>{const a=r1(R(1,8)),th=RI(1,20);const fac=pick([2,3,4]);return{q:`A disk starts from rest and turns through angle θ with constant angular acceleration α, reaching angular speed ω. If the angular acceleration is multiplied by ${fac} (same angle, from rest), the new angular speed is:`,o:[`√${fac} ω`,`${fac}ω`,`ω/√${fac}`,`${fac*fac}ω`],a:0,f:`ω² = 2αθ ⇒ ω ∝ √α`,e:""}},
+],
+10:[
+()=>{const r=r2(R(0.2,1.2)),F=RI(5,100)*10,ph=RI(20,80);const c=r*F*Math.sin(rad(ph));return{q:`A force of ${F} N is applied at ${r} m from a pivot. The angle between the position vector r and F is ${ph}°. The magnitude of the torque is:`,...num(c,[r*F*Math.cos(rad(ph)),r*F,F/r],"N·m"),f:`τ = rF sinφ = ${r} × ${F} × sin${ph}° = ${fmt(c)} N·m`,e:""}},
+()=>{const F=RI(50,150),r=r2(R(0.25,0.6)),ph=RI(15,60);const tau=r1(r*F*Math.sin(rad(ph)));const c=deg(Math.asin(tau/(r*F)));return{q:`A ${F} N force at the end of a ${r} m wrench produces a torque of ${tau} N·m. The angle (< 90°) between the wrench and the force is:`,...num(c,[90-c,deg(Math.acos(Math.min(1,tau/(r*F))))+3,deg(Math.atan(tau/(r*F)))],"°"),f:`sinφ = τ/(rF) = ${tau}/${fmt(r*F)} ⇒ φ = ${fmt(c)}°`,e:""}},
+()=>{const m=pick([0.2,0.25,0.4,0.5,1]),r=RI(1,5),k=RI(2,8),t=RI(1,4);const v=k*t*t;const L=m*v*r;return{q:`A ${m} kg particle moves in a circle of radius ${r} m with speed v = ${k}t² (m/s). Its angular momentum at t = ${t} s is:`,...num(L,[m*v,m*2*k*t*r,m*v/r],"kg·m²/s"),f:`v(${t}) = ${v} m/s ⇒ L = mvr = ${fmt(L)} kg·m²/s`,e:""}},
+()=>{const m=pick([0.2,0.25,0.4,0.5,1]),r=RI(1,5),k=RI(2,8),t=RI(1,4);const tau=m*r*2*k*t;return{q:`A ${m} kg particle moves in a circle of radius ${r} m with speed v = ${k}t² (m/s). The torque of the net force on it at t = ${t} s is:`,...num(tau,[m*r*k*t*t,m*2*k*t,m*r*k*t],"N·m"),f:`τ = dL/dt = m r dv/dt = ${m}·${r}·${2*k}t = ${fmt(tau)} N·m`,e:"τ = dL/dt"}},
+()=>{const a=RI(1,6),b=RI(1,6),z=RI(2,8);/* r = z k, F = a i + b j  -> tau = -b z i + a z j */
+ const o=[`(${-b*z} N·m)î + (${a*z} N·m)ĵ`,`(${a*z} N·m)î + (${b*z} N·m)ĵ`,`(${b*z} N·m)î − (${a*z} N·m)ĵ`,`(${-a*z} N·m)î − (${b*z} N·m)ĵ`];
+ return{q:`A force F = (${a} N)î + (${b} N)ĵ acts at position r = (${z} m)k̂. The torque about the origin is:`,o:[...new Set(o)].length===4?o:[o[0],o[1],o[3],"zero"],a:0,f:`τ = r × F = ${z}k̂ × (${a}î + ${b}ĵ)\n= ${a*z}(k̂×î) + ${b*z}(k̂×ĵ) = ${a*z}ĵ − ${b*z}î`,e:"î×ĵ = k̂ ، ĵ×k̂ = î ، k̂×î = ĵ (والعكس بالسالب)"}},
+()=>{const F=RI(20,120),l=r2(R(0.2,1));const c=F*l;return{q:`A ${F} N force has a lever arm (perpendicular distance from the axis to its line of action) of ${l} m. The torque is:`,...num(c,[F/l,F*l/2,F*l*l],"N·m"),f:`τ = F·l = ${fmt(c)} N·m`,e:""}},
+()=>{const m=r1(R(0.5,4)),v=r1(R(1,10)),r=r1(R(0.5,4));const c=m*v*r;return{q:`A ${m} kg particle moves with speed ${v} m/s in a circle of radius ${r} m. The magnitude of its angular momentum about the center is:`,...num(c,[m*v/r,0.5*m*v*v*r,m*v*r*r],"kg·m²/s"),f:`L = mvr = ${fmt(c)} kg·m²/s`,e:""}},
+],
+1:[
+()=>{const v=RI(5,40);return{q:`A car moves at ${v} m/s. Its speed in km/h is:`,...num(v*3.6,[v/3.6,v*60,v*1000/60],"km/h"),f:`${v} × 3.6 = ${fmt(v*3.6)} km/h`,e:""}},
+()=>{const ax=r1(R(-9,9)),ay=r1(R(-9,9));const c=Math.hypot(ax,ay);return{q:`A vector has components Ax = ${ax} m and Ay = ${ay} m. Its magnitude is:`,...num(c,[Math.abs(ax)+Math.abs(ay),Math.abs(ax-ay),ax*ax+ay*ay],"m"),f:`A = √(Ax² + Ay²) = ${fmt(c)} m`,e:""}},
+],
+2:[
+()=>{const v0=RI(0,10),a=RI(1,6),t=RI(2,8);const c=v0*t+0.5*a*t*t;return{q:`A car starts at ${v0} m/s and accelerates uniformly at ${a} m/s² for ${t} s. The distance covered is:`,...num(c,[v0*t+a*t*t,(v0+a*t)*t,0.5*a*t*t],"m"),f:`x = v₀t + ½at² = ${fmt(c)} m`,e:""}},
+()=>{const v0=RI(5,30);const c=v0*v0/(2*g);return{q:`A ball is thrown vertically upward at ${v0} m/s. The maximum height it reaches is:`,...num(c,[v0*v0/g,v0/g,v0*v0/(2*10)+1],"m"),f:`H = v₀²/2g = ${fmt(c)} m`,e:""}},
+],
+3:[
+()=>{const v=RI(10,30),th=pick([30,37,40,45,53,60]);const c=v*v*Math.sin(rad(2*th))/g;return{q:`A projectile is launched at ${v} m/s at ${th}° above the horizontal. Its horizontal range (level ground) is:`,...num(c,[v*v*Math.sin(rad(th))/g,v*v/g,2*v*v*Math.sin(rad(2*th))/g],"m"),f:`R = v₀² sin2θ / g = ${fmt(c)} m`,e:""}},
+()=>{const v=RI(5,30),r=RI(5,80);const c=v*v/r;return{q:`A car rounds a curve of radius ${r} m at a constant ${v} m/s. Its centripetal acceleration is:`,...num(c,[v/r,v*v*r,r/v],"m/s²"),f:`a = v²/R = ${fmt(c)} m/s²`,e:""}},
+],
+4:[
+()=>{const F=RI(5,60),m=RI(2,15);return{q:`A net force of ${F} N acts on a ${m} kg object. Its acceleration is:`,...num(F/m,[F*m,m/F,F/(m*g)],"m/s²"),f:`a = F/m = ${fmt(F/m)} m/s²`,e:""}},
+],
+5:[
+()=>{const m=RI(500,1500),a=RI(1,4),up=Math.random()<0.5;const T=m*(g+(up?a:-a));return{q:`A ${m} kg elevator accelerates ${up?"upward":"downward"} at ${a} m/s². The tension in its cable is:`,...num(T,[m*(g+(up?-a:a)),m*g,m*a],"N"),f:`T = m(g ${up?"+":"−"} a) = ${fmt(T)} N`,e:""}},
+()=>{const M=r1(R(1,6)),m=r1(R(0.5,4));const c=m*g/(M+m);return{q:`A ${M} kg block on a frictionless table is connected over a pulley to a hanging ${m} kg block. The acceleration is:`,...num(c,[m*g/M,g,(M-m)*g/(M+m)],"m/s²"),f:`a = mg/(M + m) = ${fmt(c)} m/s²`,e:""}},
+],
+6:[
+()=>{const F=RI(10,200),d=RI(2,20),th=pick([0,30,37,45,60]);const c=F*d*Math.cos(rad(th));return{q:`A force of ${F} N acts at ${th}° to a displacement of ${d} m. The work done is:`,...num(c,[F*d*Math.sin(rad(th))||F*d/2,F*d,F/d],"J"),f:`W = Fd cosφ = ${fmt(c)} J`,e:""}},
+()=>{const W=RI(10,500),t=RI(2,20);return{q:`${W} J of work is done in ${t} s. The average power is:`,...num(W/t,[W*t,t/W,W/(t*60)],"W"),f:`P = W/t = ${fmt(W/t)} W`,e:""}},
+],
+};
+
+/* ============ FLASHCARDS & SUMMARY ============ */
+const SUM={
+7:[["طاقة وضع الجاذبية","U_grav = mgy\nW_grav = −ΔU_grav = mgy₁ − mgy₂","تعتمد على الارتفاع الرأسي فقط. الجسم ينزل ⇐ الشغل موجب و U تقل."],
+ ["طاقة الوضع المرونية","U_el = ½kx²\nW_spring = ½kx₁² − ½kx₂²","لا تكون سالبة أبداً. منحناها قطع مكافئ. x بالمتر!"],
+ ["حفظ الطاقة الميكانيكية","K₁ + U₁ = K₂ + U₂\n½mv₁² + mgy₁ + ½kx₁² = ½mv₂² + mgy₂ + ½kx₂²","صالح عندما تشتغل قوى محافظة فقط."],
+ ["مع قوى غير محافظة (احتكاك)","K₁ + U₁ + W_other = K₂ + U₂\nW_f = ΔK + ΔU  (سالب)","شغل الاحتكاك = −f·d ويعتمد على طول المسار."],
+ ["حالات جاهزة","سقوط حر: v = √(2gh)\nمنحدر أملس: v = √(2gL sinθ)\nبندول: h = L(1 − cosθ)\nزنبرك أفقي: v = √[k(A² − x²)/m]\nنصف الارتفاع الأقصى: v = v₀/√2","أسرع طريق للحل في الاختبار."],
+ ["القوة وطاقة الوضع","F(x) = −dU/dx\nΔK + ΔU + ΔU_int = 0","F = 0 عند قمم وقيعان منحنى U. أكبر سرعة عند أقل U."],
+ ["القوى المحافظة","الجاذبية، النابض","الشغل: (1) يُعبّر عنه بدالة طاقة وضع (2) قابل للانعكاس (3) مستقل عن المسار (4) = صفر في مسار مغلق."],
+ ["⚠️ أفخاخ","","• طول المنحدر ≠ الارتفاع\n• في سقوط على زنبرك: الارتفاع = h + x\n• جسم معلّق بزنبرك ومُسقط: أقصى استطالة = 2 × استطالة الاتزان\n• الكتلة تختصر في أغلب أسئلة السرعة"]],
+8:[["الزخم","p = mv  (kg·m/s)\nΣF = dp/dt","كمية متجهة باتجاه السرعة."],
+ ["الدفع ونظرية الدفع-الزخم","J = F·Δt = Δp = m(v₂ − v₁)\nN·s ≡ kg·m/s","الدفع = المساحة تحت منحنى F–t."],
+ ["ارتداد عن جدار","Δp = m(v₁ + v₂)\nF_avg = Δp/Δt","السرعتان متعاكستان ⇐ جمع. حوّل ms إلى s."],
+ ["ارتداد مائل","Δp = 2mv sinθ  (θ مع السطح)","المركبة الموازية لا تتغير."],
+ ["حفظ الزخم","ΣF_ext = 0 ⇒ P_i = P_f\nm_A v_A1 + m_B v_B1 = m_A v_A2 + m_B v_B2","في كل التصادمات والانفجارات. حلّل في x و y منفصلين."],
+ ["غير مرن تماماً (التصاق)","v₂ = (m_A v_A + m_B v_B)/(m_A + m_B)\nK₂/K₁ = m_A/(m_A + m_B)  (B ساكن فقط)","تفقد طاقة حركية، الزخم محفوظ."],
+ ["مرن (B ساكن)","v_A2 = (m_A − m_B)/(m_A + m_B) · v\nv_B2 = 2m_A/(m_A + m_B) · v\nv_B2 − v_A2 = −(v_B1 − v_A1)","K محفوظة. كتل متساوية ⇐ تبادل السرعات. B أثقل بكثير ⇐ A يرتد."],
+ ["مركز الكتلة","x_cm = Σm·x / M ،  y_cm = Σm·y / M\nv_cm = Σm·v / M\nΣF_ext = M·a_cm","للأشكال المتماثلة: مركز الكتلة على محور التماثل."],
+ ["دفع بنابض من السكون","p_A = p_B\nK_A/K_B = m_B/m_A","K = p²/2m"],
+ ["⚠️ أفخاخ","","• افحص حفظ الزخم قبل تصنيف التصادم (ممكن الجواب: Not possible)\n• كرة مقذوفة لأعلى: الزخم غير محفوظ (الجاذبية خارجية) لكن E محفوظة\n• جسم + نابض + جسم: الزخم والطاقة الميكانيكية محفوظان\n• تغير زخم الحجر = تغير زخم الكرة"]],
+9:[["تحويلات","2π rad = 360° = 1 rev\nθ(rad) = θ° × π/180\nrpm → rad/s: × 2π/60","1 rad ≈ 57.3°"],
+ ["تعريفات","ω_av = Δθ/Δt ،  ω = dθ/dt\nα_av = Δω/Δt ،  α = dω/dt = d²θ/dt²","المتوسط = فرق/فرق. اللحظي = مشتقة."],
+ ["θ = kt³ (سؤال متكرر!)","ω = 3kt² ،  α = 6kt\nمثال θ = 2t³: ω = 6t² ، α = 12t","ω_av من θ ، α_av من ω"],
+ ["تسارع زاوي ثابت","ω = ω₀ + αt\nθ = θ₀ + ω₀t + ½αt²\nω² = ω₀² + 2α(θ − θ₀)\nθ − θ₀ = ½(ω₀ + ω)t","نفس معادلات الحركة الخطية."],
+ ["ربط الخطي بالزاوي","s = rθ\nv = rω\na_tan = rα\na_rad = v²/r = ω²r","θ بالراديان دائماً. r بالمتر."],
+ ["اتجاه ω","قاعدة اليد اليمنى","عكس عقارب الساعة ⇐ +z. α و ω نفس الاتجاه ⇐ تسارع، متعاكسان ⇐ تباطؤ."],
+ ["⚠️ أفخاخ","","• a_rad = rω² (مركزي) ≠ a_tan = rα (مماسي)\n• حوّل cm إلى m في v = rω\n• المسافة على الحافة = r × Δθ وليس r × θ(t₂)\n• ضاعف α ⇐ ω تتضاعف √2 فقط"]],
+10:[["العزم","τ = r × F\nτ = rF sinφ = F·l\nτ = F_tan · r","N·m. φ الزاوية بين r و F. l ذراع القوة."],
+ ["الضرب الاتجاهي","î×ĵ = k̂ ، ĵ×k̂ = î ، k̂×î = ĵ\nĵ×î = −k̂ ، k̂×ĵ = −î ، î×k̂ = −ĵ\nî×î = 0","دورة i→j→k موجبة، عكسها سالبة."],
+ ["سؤال السبّاك","τ = 0.8 × 900 × sin71° ≈ 680 N·m","الزاوية مع الأفقي 19° والقوة رأسية ⇐ φ = 90 − 19 = 71°."],
+ ["إيجاد الزاوية","sinφ = τ/(rF)",""],
+ ["الزخم الزاوي","L = r × p = r × mv\nL = mvr sinφ = mvl","متجه عمودي على مستوى الحركة."],
+ ["العزم والزخم الزاوي","Στ = dL/dt\nإذا v = kt²: L = m(kt²)r ، τ = m·r·(2kt)","نظير ΣF = dp/dt"],
+ ["⚠️ أفخاخ","","• القوة المارة بالمحور: τ = 0\n• أكبر عزم عند φ = 90° وأكبر ذراع\n• τ = dL/dt: اشتق v أولاً ثم عوّض t\n• الترتيب r × F مش F × r"]],
+1:[["الكميات","أساسية: m, kg, s, K, A, cd\nمشتقة: مساحة، سرعة، تسارع، كثافة، قوة",""],["البادئات","k=10³ M=10⁶ G=10⁹ T=10¹²\nd=10⁻¹ c=10⁻² m=10⁻³ µ=10⁻⁶ n=10⁻⁹ p=10⁻¹²",""],["تحويل","m/s × 3.6 = km/h\n1 mile = 1610 m",""],["المتجهات","Ax = A cosθ ، Ay = A sinθ\nA = √(Ax² + Ay²) ، θ = tan⁻¹(Ay/Ax)\nA·B = AxBx + AyBy + AzBz = AB cosφ\n|A×B| = AB sinφ",""]],
+2:[["تعريفات","v_av = Δx/Δt ، v = dx/dt\na_av = Δv/Δt ، a = dv/dt = d²x/dt²","السرعة المتوسطة تعتمد على الإزاحة، والانطلاق المتوسط على المسافة."],["تسارع ثابت","v = v₀ + at\nx = x₀ + v₀t + ½at²\nv² = v₀² + 2a(x − x₀)\nx − x₀ = ½(v₀ + v)t",""],["سقوط حر","a = −g = −9.8 m/s²\nt_up = v₀/g ، H = v₀²/2g",""]],
+3:[["المقذوفات","vx = v₀cosθ (ثابتة) ، vy = v₀sinθ − gt\nt_top = v₀sinθ/g\nH = (v₀sinθ)²/2g\nR = v₀² sin2θ / g ،  R_max عند 45°","أفقي: θ = 0 والمسار قطع مكافئ."],["حركة دائرية منتظمة","a_rad = v²/R ، T = 2πR/v","السرعة ⊥ التسارع."]],
+4:[["قوانين نيوتن","1) ΣF = 0 ⇔ اتزان (سكون أو سرعة ثابتة)\n2) ΣF = ma ، 1 N = 1 kg·m/s²\n3) F_AB = −F_BA","قوتا الفعل ورد الفعل على جسمين مختلفين."],["الوزن","w = mg","g تتغير مع الارتفاع والكوكب."]],
+5:[["أنظمة شائعة","طاولة + معلّق: a = mg/(M + m)\nآلة أتوود: a = (m₂ − m₁)g/(m₁ + m₂)\nمصعد: T = m(g + a)",""],["الاحتكاك","f_s ≤ µs n ، f_k = µk n",""],["الحركة الدائرية","F_net = mv²/R نحو المركز","لا توجد قوة طرد مركزي."]],
+6:[["الشغل","W = Fs cosφ = F·s\nW = ∫F dx = المساحة تحت منحنى F–x","J = N·m"],["الطاقة الحركية","K = ½mv²\nW_net = ΔK",""],["الزنبرك","F = kx ، W = ½kx²\nW = ½k(x₂² − x₁²)\nشغل الزنبرك = −(...)",""],["القدرة","P = W/t ، P = F·v\n1 W = 1 J/s",""]]
+};
+const FLASH={};
+for(const c in SUM){FLASH[c]=[];SUM[c].forEach(s=>{if(s[1])FLASH[c].push([s[0],s[1]])})}
+Object.assign(FLASH,{});
+FLASH[7].push(["أمثلة على قوى غير محافظة","الاحتكاك (dissipative force)"]);
+FLASH[8].push(["أنواع التصادم وطاقة الحركة","مرن: K محفوظة\nغير مرن: يفقد بعض K\nغير مرن تماماً: نفس السرعة النهائية"]);
+FLASH[10].push(["متى العزم = صفر؟","عندما φ = 0° أو 180° (القوة على امتداد r)"]);
+
+/* ============ state ============ */
+const st={stats:STORE.get("stats",{}),mist:STORE.get("mist",[]),hist:STORE.get("hist",[])};
+function save(){STORE.set("stats",st.stats);STORE.set("mist",st.mist);STORE.set("hist",st.hist)}
+function rec(q,ok){const s=st.stats[q.c]||(st.stats[q.c]={n:0,ok:0});s.n++;if(ok)s.ok++;
+  const key=q.q.slice(0,80);
+  if(!ok){if(!st.mist.find(m=>m.q.slice(0,80)===key))st.mist.unshift({c:q.c,q:q.q,o:q.o,a:q.a,e:q.e,f:q.f,src:q.src});st.mist=st.mist.slice(0,150)}
+  else{const i=st.mist.findIndex(m=>m.q.slice(0,80)===key);if(i>=0&&q.fromMist)st.mist.splice(i,1)}
+  save()}
+
+/* make concrete question object with shuffled options */
+function prep(q){const idx=sh(q.o.map((_,i)=>i));return{...q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a)}}
+function genQ(c){const fn=pick(GEN[c]);const q=fn();q.c=+c;q.src="g";return q}
+
+/* ============ rendering a question ============ */
+const SRC={l:"🔥 تسريبات",m:"الملزمة",p:"Pearson",s:"السلايدات",x:"إضافي",g:"أرقام عشوائية"};
+function qHTML(q,num,total,mode,chosen){
+  const L="ABCDE";
+  let h=`<div class="q"><div class="qhead"><div class="row"><span class="tag hot">س ${num}${total?" / "+total:""}</span><span class="tag">Ch ${q.c} · ${CH[q.c]}</span>${mode!=="exam"?`<span class="tag">${SRC[q.src]||""}${q.n?" #"+q.n:""}</span>`:""}</div></div>`;
+  h+=`<div class="qtext">${esc(q.q)}</div><div class="opts">`;
+  q.o.forEach((o,i)=>{let cl="opt";if(chosen!=null){if(mode==="exam"){if(i===chosen)cl+=" sel"}else{if(i===q.a)cl+=" ok";else if(i===chosen)cl+=" bad"}}
+    h+=`<button class="${cl}" data-i="${i}"><span class="L">${L[i]}</span><span>${esc(o)}</span></button>`});
+  h+=`</div>`;
+  if(mode!=="exam"){h+=`<div class="exp ${chosen!=null?"on":""}"><b>${mode==="mist"?'الجواب الصحيح: '+L[q.a]:chosen===q.a?'<span class="ok-t">✓ صح</span>':(chosen!=null?'<span class="bad-t">✗ خطأ</span> — الصحيح: '+L[q.a]:"")}</b>${q.e?`<div style="margin-top:6px">${esc(q.e)}</div>`:""}${q.f?`<div class="f">${esc(q.f)}</div>`:""}</div>`}
+  return h+`</div>`}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+
+/* ============ NAV ============ */
+function go(v){document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));if(v==="home")renderHome();if(v==="mist")renderMist();if(v==="exam"&&!ex.running)renderHist();scrollTo(0,0)}
+document.getElementById("nav").onclick=e=>{if(e.target.dataset.v)go(e.target.dataset.v)};
+document.querySelectorAll("[data-go]").forEach(c=>c.onclick=()=>{go(c.dataset.go);if(c.id==="leakCard"){document.querySelector('#pType [data-t="leak"]').click()}});
+
+/* ============ HOME ============ */
+function renderHome(){const tot=Object.values(st.stats).reduce((a,s)=>a+s.n,0),ok=Object.values(st.stats).reduce((a,s)=>a+s.ok,0);
+  const best=st.hist.length?Math.max(...st.hist.map(h=>h.s)):null;
+  const ngen=Object.values(GEN).reduce((a,x)=>a+x.length,0);
+  document.getElementById("homeStats").innerHTML=`
+  <div class="card"><div class="muted">التسريبات + البنك</div><div class="big">${LEAK.length} + ${BANK.length}</div><div class="muted">+ ${ngen} مولّد بأرقام لا نهائية</div></div>
+  <div class="card"><div class="muted">حلّيت</div><div class="big">${tot}</div><div class="muted">نسبة الصح: ${tot?Math.round(ok/tot*100)+"%":"—"}</div></div>
+  <div class="card"><div class="muted">أفضل محاكاة</div><div class="big ltr" style="text-align:right">${best!=null?best+" / 40":"—"}</div><div class="muted">${st.hist.length} محاولة</div></div>
+  <div class="card"><div class="muted">في دفتر الأخطاء</div><div class="big">${st.mist.length}</div><div class="muted">سؤال للمراجعة</div></div>`}
+
+/* ============ SUMMARY ============ */
+const chOrder=[7,8,9,10,1,2,3,4,5,6];
+function chipBar(el,onSel,sel,multi){el.innerHTML=chOrder.map(c=>`<button class="chip ${(multi?sel.includes(c):sel===c)?"on":""}" data-c="${c}">Ch ${c}${c>=7?" ⭐":""}</button>`).join("");
+  el.onclick=e=>{const c=+e.target.dataset.c;if(!c)return;onSel(c)}}
+let sumSel=7;
+function renderSum(){chipBar(document.getElementById("sumChips"),c=>{sumSel=c;renderSum()},sumSel);
+  document.getElementById("sumBody").innerHTML=`<h3>Ch ${sumSel} — ${CH[sumSel]}</h3><div class="fs">`+SUM[sumSel].map(s=>`<div class="fbox ${s[0].includes("⚠️")?"trap":""}"><h4>${s[0]}</h4>${s[1]?`<div class="eq">${esc(s[1])}</div>`:""}${s[2]?`<p style="white-space:pre-line">${esc(s[2])}</p>`:""}</div>`).join("")+`</div>`}
+renderSum();
+
+/* ============ PRACTICE ============ */
+let pSel=[1,2,3,4,5,6,7,8,9,10],pType="mix";const pr={list:[],i:0,ans:[],score:0};
+function pRefresh(){chipBar(document.getElementById("pChips"),c=>{pSel=pSel.includes(c)?pSel.filter(x=>x!==c):[...pSel,c];if(!pSel.length)pSel=[c];pRefresh()},pSel,true);
+  const nb=BANK.filter(q=>pSel.includes(q.c)).length, nl=LEAK.filter(q=>pSel.includes(q.c)).length;
+  document.getElementById("pCount").textContent= pType==="leak"?`المختار: ${nl} سؤال من التسريبات`: pType==="bank"?`المختار: ${nb} سؤال من الملزمة والسلايدات`: pType==="gen"?"25 سؤال بأرقام عشوائية":`المختار: ${nl} تسريبات + ${nb} ملزمة/سلايدات + أسئلة بأرقام عشوائية`;}
+document.getElementById("pType").onclick=e=>{if(!e.target.dataset.t)return;pType=e.target.dataset.t;document.querySelectorAll("#pType .chip").forEach(b=>b.classList.toggle("on",b===e.target));pRefresh()};
+pRefresh();
+document.getElementById("pAll").onclick=()=>{pSel=[1,2,3,4,5,6,7,8,9,10];pRefresh()};document.getElementById("pFin").onclick=()=>{pSel=[7,8,9,10];pRefresh()};
+document.getElementById("pStart").onclick=()=>{let list=[];
+  if(pType==="leak"||pType==="mix")list=list.concat(LEAK.filter(q=>pSel.includes(q.c)).map(prep));
+  if(pType==="bank"||pType==="mix")list=list.concat(BANK.filter(q=>pSel.includes(q.c)).map(prep));
+  if(pType==="gen"||pType==="mix"){const n=pType==="gen"?25:Math.round(list.length*0.3);for(let i=0;i<n;i++)list.push(prep(genQ(pick(pSel))))}
+  startPractice(sh(list))};
+function startPractice(list){pr.list=list;pr.i=0;pr.ans=new Array(list.length).fill(null);pr.score=0;
+  document.getElementById("pSetup").classList.add("hide");document.getElementById("pRun").classList.remove("hide");go("practice");drawP()}
+function drawP(){const q=pr.list[pr.i];const el=document.getElementById("pQ");el.innerHTML=qHTML(q,pr.i+1,pr.list.length,"practice",pr.ans[pr.i]);
+  const done=pr.ans.filter(a=>a!=null).length;document.getElementById("pBar").style.width=(done/pr.list.length*100)+"%";
+  document.getElementById("pScore").textContent=`✓ ${pr.score} / ${done}`;document.getElementById("pInfo").textContent=`${pr.list.length} سؤال`;
+  el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(pr.ans[pr.i]!=null)return;const i=+b.dataset.i;pr.ans[pr.i]=i;const ok=i===q.a;if(ok)pr.score++;rec(q,ok);drawP()});
+  document.getElementById("pNext").textContent=pr.i===pr.list.length-1?"إنهاء":"التالي ←"}
+document.getElementById("pNext").onclick=()=>{if(pr.i<pr.list.length-1){pr.i++;drawP()}else{const done=pr.ans.filter(a=>a!=null).length;document.getElementById("pQ").innerHTML=`<div class="card" style="text-align:center"><div class="muted">انتهى التدريب</div><div class="big ltr" style="text-align:center">${pr.score} / ${done}</div><p class="muted">من أصل ${pr.list.length} سؤال. الأخطاء انحفظت في صفحة "أخطائي".</p><button class="btn" onclick="document.getElementById('pBack').click()">تدريب جديد</button></div>`;scrollTo(0,0)}};
+document.getElementById("pPrev").onclick=()=>{if(pr.i>0){pr.i--;drawP()}};
+function pBack(){document.getElementById("pSetup").classList.remove("hide");document.getElementById("pRun").classList.add("hide")}
+document.getElementById("pBack").onclick=pBack;
+document.addEventListener("keydown",e=>{const pv=document.getElementById("v-practice").classList.contains("on")&&!document.getElementById("pRun").classList.contains("hide");
+  const ev=document.getElementById("v-exam").classList.contains("on")&&ex.running;if(!pv&&!ev)return;
+  const k=e.key.toLowerCase();const map={a:0,b:1,c:2,d:3,"1":0,"2":1,"3":2,"4":3};
+  if(k in map){const b=document.querySelector((pv?"#pQ":"#eQ")+` .opt[data-i="${map[k]}"]`);if(b)b.click()}
+  if(e.key==="ArrowLeft")(pv?document.getElementById("pNext"):document.getElementById("eNext")).click();
+  if(e.key==="ArrowRight")(pv?document.getElementById("pPrev"):document.getElementById("ePrev")).click();});
+
+/* ============ EXAM ============ */
+let eScope="all",eMin=90;const ex={running:false,list:[],ans:[],flag:[],i:0,end:0,tick:null};
+document.getElementById("eScope").onclick=e=>{if(!e.target.dataset.s)return;eScope=e.target.dataset.s;document.querySelectorAll("#eScope .chip").forEach(b=>b.classList.toggle("on",b===e.target))};
+document.getElementById("eTime").onclick=e=>{if(e.target.dataset.m==null)return;eMin=+e.target.dataset.m;document.querySelectorAll("#eTime .chip").forEach(b=>b.classList.toggle("on",b===e.target))};
+function buildExam(){const dist=eScope==="final"?{7:10,8:12,9:9,10:9}:{1:4,2:4,3:3,4:4,5:5,6:5,7:4,8:5,9:3,10:3};
+  let list=[];for(const c in dist){const n=dist[c];
+    if(eScope==="leak"){list.push(...sh(LEAK.filter(q=>q.c==c)).slice(0,n));continue}
+    const lk=sh(LEAK.filter(q=>q.c==c)),bank=sh(BANK.filter(q=>q.c==c));
+    const nl=eScope==="all"?Math.min(lk.length,Math.ceil(n*0.5)):Math.min(lk.length,Math.ceil(n*0.3));
+    const nb=Math.min(bank.length,Math.ceil((n-nl)*0.5));
+    const pickB=lk.slice(0,nl).concat(bank.slice(0,nb));const gens=[];const used=new Set();
+    for(let i=0;i<n-pickB.length;i++){let q,t=0;do{q=genQ(c);t++}while(used.has(q.q.slice(0,40))&&t<10);used.add(q.q.slice(0,40));gens.push(q)}
+    list.push(...pickB,...gens)}
+  return sh(list).map(prep)}
+document.getElementById("eStart").onclick=()=>{ex.list=buildExam();ex.ans=new Array(40).fill(null);ex.flag=new Array(40).fill(false);ex.i=0;ex.running=true;
+  ex.end=eMin?Date.now()+eMin*60000:0;subArm=0;document.getElementById("eSetup").classList.add("hide");document.getElementById("eRes").classList.add("hide");document.getElementById("eRun").classList.remove("hide");
+  clearInterval(ex.tick);ex.tick=setInterval(tick,1000);tick();drawE()};
+function tick(){const el=document.getElementById("eTimer");if(!ex.end){el.textContent="∞";return}const left=Math.max(0,ex.end-Date.now());const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);
+  el.textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;el.classList.toggle("low",left<5*60000);if(left<=0){submitE(true)}}
+function drawE(){const q=ex.list[ex.i];const el=document.getElementById("eQ");el.innerHTML=qHTML(q,ex.i+1,40,"exam",ex.ans[ex.i]);
+  el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;ex.ans[ex.i]=ex.ans[ex.i]===i?null:i;drawE()});
+  document.getElementById("eNav").innerHTML=ex.list.map((_,i)=>`<button class="${ex.ans[i]!=null?"ans":""} ${ex.flag[i]?"flag":""} ${i===ex.i?"cur":""}" data-i="${i}">${i+1}</button>`).join("");
+  document.getElementById("eAnsCount").textContent=`أجبت ${ex.ans.filter(a=>a!=null).length} من 40`;
+  document.getElementById("eFlag").textContent=ex.flag[ex.i]?"🚩 إلغاء العلامة":"🚩 علّم"}
+document.getElementById("eNav").onclick=e=>{if(e.target.dataset.i!=null){ex.i=+e.target.dataset.i;drawE()}};
+document.getElementById("eNext").onclick=()=>{if(ex.i<39){ex.i++;drawE()}};
+document.getElementById("ePrev").onclick=()=>{if(ex.i>0){ex.i--;drawE()}};
+document.getElementById("eFlag").onclick=()=>{ex.flag[ex.i]=!ex.flag[ex.i];drawE()};
+let subArm=0;document.getElementById("eSubmit").onclick=e=>{const un=ex.ans.filter(a=>a==null).length;const b=e.currentTarget;if(un&&Date.now()-subArm>4000){subArm=Date.now();b.textContent=`باقي ${un} بدون إجابة — اضغط للتأكيد`;setTimeout(()=>b.textContent="سلّم الاختبار",4000);return}b.textContent="سلّم الاختبار";submitE(false)};
+function submitE(auto){if(!ex.running)return;ex.running=false;clearInterval(ex.tick);
+  const used=ex.end?Math.round((Date.now()-(ex.end-eMin*60000))/60000):null;
+  let s=0;const byC={};ex.list.forEach((q,i)=>{const ok=ex.ans[i]===q.a;if(ok)s++;const b=byC[q.c]||(byC[q.c]={n:0,ok:0});b.n++;if(ok)b.ok++;rec(q,ok)});
+  st.hist.unshift({s,d:new Date().toLocaleString("ar-SA"),scope:eScope});st.hist=st.hist.slice(0,20);save();
+  document.getElementById("eRun").classList.add("hide");const R_=document.getElementById("eRes");R_.classList.remove("hide");
+  const pct=Math.round(s/40*100);const msg=pct>=90?"ممتاز! جاهز تماماً 🔥":pct>=75?"قوي جداً، راجع أخطاءك وخلاص 👌":pct>=60?"جيد، ركّز على الشباتر الضعيفة تحت":"لا تقلق، راجع القوانين وحل بنك الأسئلة مرة ثانية";
+  R_.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><div><div class="muted">${auto?"انتهى الوقت — ":""}نتيجتك</div><div class="big ltr" style="font-size:44px;text-align:right">${s} / 40</div><div>${msg}</div>${used!=null?`<div class="muted">الوقت المستخدم: ${used} دقيقة</div>`:""}</div>
+  <div class="row"><button class="btn" id="eAgain">اختبار جديد</button><button class="btn ghost" id="eBackS">رجوع</button></div></div>
+  <h3>حسب الشابتر</h3><div class="bars">${Object.keys(byC).sort((a,b)=>a-b).map(c=>{const b=byC[c];const p=Math.round(b.ok/b.n*100);return`<div class="b"><span>Ch ${c}</span><div class="prog"><i style="width:${p}%;background:${p>=75?"var(--ok)":p>=50?"var(--accent)":"var(--bad)"}"></i></div><span class="mono">${b.ok}/${b.n}</span></div>`}).join("")}</div></div>
+  <h3>مراجعة الإجابات</h3><div id="eRev" class="grid"></div>`;
+  document.getElementById("eRev").innerHTML=ex.list.map((q,i)=>qHTML(q,i+1,40,"review",ex.ans[i]==null?-1:ex.ans[i])).join("");
+  document.querySelectorAll("#eRev .exp").forEach((e,i)=>{if(ex.ans[i]==null){e.querySelector("b").innerHTML='<span class="bad-t">لم تُجب</span> — الصحيح: '+"ABCD"[ex.list[i].a]}});
+  document.getElementById("eAgain").onclick=()=>document.getElementById("eStart").click();
+  document.getElementById("eBackS").onclick=()=>{R_.classList.add("hide");document.getElementById("eSetup").classList.remove("hide");renderHist()};scrollTo(0,0)}
+function renderHist(){const h=st.hist;document.getElementById("eHist").innerHTML=h.length?`<h3>محاولاتك السابقة</h3><table>${h.slice(0,8).map(x=>`<tr><td class="mono">${x.s}/40</td><td>${x.scope==="final"?"شباتر 7–10":x.scope==="leak"?"تسريبات":"شامل"}</td><td class="muted">${x.d}</td></tr>`).join("")}</table>`:""}
+window.addEventListener("beforeunload",e=>{if(ex.running){e.preventDefault();e.returnValue=""}});
+
+/* ============ FLASH ============ */
+let fSel=7,fList=[],fI=0,fBack=false;
+function fLoad(){fList=FLASH[fSel].slice();fI=0;fBack=false;chipBar(document.getElementById("fChips"),c=>{fSel=c;fLoad()},fSel);fDraw()}
+function fDraw(){const c=fList[fI];document.getElementById("fCard").innerHTML=fBack?`<div class="back">${esc(c[1])}</div>`:`<div><span class="tag">Ch ${fSel}</span><div style="margin-top:10px;font-weight:600">${esc(c[0])}</div><div class="muted" style="font-size:14px;margin-top:6px">وش القانون؟</div></div>`;document.getElementById("fIdx").textContent=`${fI+1} / ${fList.length}`}
+document.getElementById("fCard").onclick=()=>{fBack=!fBack;fDraw()};
+document.getElementById("fNext").onclick=()=>{fI=(fI+1)%fList.length;fBack=false;fDraw()};
+document.getElementById("fPrev").onclick=()=>{fI=(fI-1+fList.length)%fList.length;fBack=false;fDraw()};
+document.getElementById("fShuf").onclick=()=>{fList=sh(fList);fI=0;fBack=false;fDraw()};
+fLoad();
+
+/* ============ MISTAKES ============ */
+function renderMist(){const el=document.getElementById("mList");if(!st.mist.length){el.innerHTML=`<div class="card muted">ما فيه أخطاء محفوظة. حل أسئلة وأي سؤال تغلط فيه بيطلع هنا.</div>`;return}
+  el.innerHTML=`<p class="muted">${st.mist.length} سؤال. لما تحلها صح من زر "أعد حلها" تنشال من القائمة.</p><div class="grid">`+st.mist.map((q,i)=>qHTML(q,i+1,0,"mist",q.a)).join("")+"</div>"}
+document.getElementById("mRetry").onclick=()=>{if(!st.mist.length)return;startPractice(sh(st.mist.map(q=>({...prep(q),fromMist:true}))))};
+let clrArm=0;document.getElementById("mClear").onclick=e=>{const b=e.currentTarget;if(Date.now()-clrArm>4000){clrArm=Date.now();b.textContent="متأكد؟ اضغط مرة ثانية";setTimeout(()=>b.textContent="مسح الكل",4000);return}st.mist=[];save();renderMist();b.textContent="مسح الكل"};
+
+renderHome();
+</script>
+</body>
+</html>
